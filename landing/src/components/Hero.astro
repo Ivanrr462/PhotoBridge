@@ -2,8 +2,9 @@
 import { APP_SIZE, DOWNLOAD_URL } from "../config";
 import DeviceShowcase from "./DeviceShowcase.astro";
 import Icon from "./Icon.astro";
+import { t } from "../i18n";
 
-const trust = ["Gratis", "Sin cuenta", "Android y iPhone", "Windows 10 y 11"];
+const s = t(Astro.url).hero;
 ---
 
 <section class="hero">
@@ -17,28 +18,23 @@ const trust = ["Gratis", "Sin cuenta", "Android y iPhone", "Windows 10 y 11"];
     <div class="copy">
       <span class="eyebrow rise">
         <Icon name="lock" size={14} strokeWidth={2.4} />
-        100 % local · tus fotos no salen de casa
+        {s.eyebrow}
       </span>
-      <h1 class="rise" style="--delay: 60ms">
-        Tus fotos, del móvil <span class="gradient-text">al ordenador</span> en segundos
-      </h1>
-      <p class="lead rise" style="--delay: 120ms">
-        Escanea un código QR, elige las fotos y listo. Sin cables, sin cuentas y sin subir nada a internet: todo
-        viaja por la wifi de tu casa.
-      </p>
+      <h1 class="rise" style="--delay: 60ms" set:html={s.titleHtml} />
+      <p class="lead rise" style="--delay: 120ms">{s.lead}</p>
       <div class="cta rise" style="--delay: 180ms">
         <a class="btn btn-primary" href={DOWNLOAD_URL} download>
           <Icon name="download" />
-          Descargar para Windows
+          {s.download}
         </a>
         <a class="btn btn-secondary" href="#como-funciona">
-          Cómo funciona
+          {s.how}
           <Icon name="arrowRight" />
         </a>
       </div>
       <ul class="trust rise" style="--delay: 240ms">
         {
-          trust.map((item) => (
+          s.trust.map((item) => (
             <li>
               <Icon name="check" size={16} strokeWidth={2.6} />
               {item}
@@ -46,7 +42,7 @@ const trust = ["Gratis", "Sin cuenta", "Android y iPhone", "Windows 10 y 11"];
           ))
         }
       </ul>
-      <p class="size rise" style="--delay: 260ms">Descarga de {APP_SIZE}. No necesita instalación.</p>
+      <p class="size rise" style="--delay: 260ms">{s.size(APP_SIZE)}</p>
     </div>
 
     <div class="visual rise" style="--delay: 200ms">

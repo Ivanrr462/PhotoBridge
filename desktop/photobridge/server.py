@@ -24,6 +24,7 @@ from typing import Callable
 from urllib.parse import parse_qs, urlsplit
 
 from . import __version__
+from .i18n import prefers_spanish, tr
 from .network import computer_name, is_allowed_client
 from .storage import (
     IncompleteUpload,
@@ -38,6 +39,7 @@ from .storage import (
 WEB_DIR = Path(__file__).parent / "web"
 STATIC_FILES = {
     "app.js": "text/javascript; charset=utf-8",
+    "i18n.js": "text/javascript; charset=utf-8",
     "styles.css": "text/css; charset=utf-8",
     "icon.svg": "image/svg+xml",
     "favicon.svg": "image/svg+xml",
@@ -49,14 +51,24 @@ UPLOAD_PATH = re.compile(r"^/api/uploads/([0-9a-f]{16,64})$")
 MAX_JSON_BODY = 16 * 1024
 SOCKET_BUFFER = 4 * 1024 * 1024
 
-INVALID_LINK_PAGE = """<!doctype html>
-<html lang="es"><head><meta charset="utf-8">
+_INVALID_LINK_TEMPLATE = """<!doctype html>
+<html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PhotoBridge</title><link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/static/styles.css"></head>
-<body><main class="card"><h1>Enlace no válido</h1>
-<p>Vuelve a escanear el código QR que aparece en la ventana de PhotoBridge de tu ordenador.</p>
+<body><main class="card"><h1>{title}</h1>
+<p>{text}</p>
 </main></body></html>"""
+INVALID_LINK_PAGE = _INVALID_LINK_TEMPLATE.format(
+    lang="es",
+    title="Enlace no válido",
+    text="Vuelve a escanear el código QR que aparece en la ventana de PhotoBridge de tu ordenador.",
+)
+INVALID_LINK_PAGE_EN = _INVALID_LINK_TEMPLATE.format(
+    lang="en",
+    title="Invalid link",
+    text="Scan the QR code shown in the PhotoBridge window on your computer again.",
+)
 
 EventCallback = Callable[[str, dict], None]
 
@@ -192,7 +204,9 @@ class RequestHandler(BaseHTTPRequestHandler):
                     "connected", {"ip": self.client_address[0], "ua": self.headers.get("User-Agent", "")}
                 )
             else:
-                self._send(403, INVALID_LINK_PAGE.encode("utf-8"), "text/html; charset=utf-8")
+                spanish = prefers_spanish(self.headers.get("Accept-Language"))
+                page = INVALID_LINK_PAGE if spanish else INVALID_LINK_PAGE_EN
+                self._send(403, page.encode("utf-8"), "text/html; charset=utf-8")
         elif url.path.startswith("/static/") and url.path[8:] in STATIC_FILES:
             name = url.path[8:]
             self._send(200, (WEB_DIR / name).read_bytes(), STATIC_FILES[name])
@@ -231,11 +245,11 @@ class RequestHandler(BaseHTTPRequestHandler):
             return
         except NotEnoughSpace:
             self._json(507, {"error": "no_space"})
-            self.server.on_event("error", {"message": "No queda espacio en el disco"})
+            self.server.on_event("error", {"message": tr("No queda espacio en el disco", "The disk is full")})
             return
         except OSError as exc:
             self._json(500, {"error": "write_failed"})
-            self.server.on_event("error", {"message": f"No se pudo preparar el archivo: {exc}"})
+            self.server.on_event("error", {"message": tr(f"No se pudo preparar el archivo: {exc}", f"Couldn't prepare the file: {exc}")})
             return
 
         upload_id = str(body["id"])
@@ -289,7 +303,7 @@ class RequestHandler(BaseHTTPRequestHandler):
         except OSError as exc:
             self.close_connection = True
             self._json(500, {"error": "write_failed"})
-            self.server.on_event("error", {"message": f"No se pudo guardar el archivo: {exc}"})
+            self.server.on_event("error", {"message": tr(f"No se pudo guardar el archivo: {exc}", f"Couldn't save the file: {exc}")})
             return
 
         if state.saved is not None:

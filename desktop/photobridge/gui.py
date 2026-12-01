@@ -14,6 +14,7 @@ from tkinter import filedialog, messagebox
 
 from . import __version__, updater
 from .config import Config, phone_links
+from .i18n import LANG, tr
 from .network import get_lan_ip
 from .qr import qr_matrix
 from .server import PhotoBridgeServer
@@ -55,7 +56,10 @@ def _enable_hidpi() -> None:
 def _format_size(size: float) -> str:
     for unit in ("B", "KB", "MB", "GB"):
         if size < 1024 or unit == "GB":
-            return f"{size:.0f} {unit}" if unit == "B" else f"{size:.1f} {unit}".replace(".", ",")
+            if unit == "B":
+                return f"{size:.0f} {unit}"
+            text = f"{size:.1f} {unit}"
+            return text.replace(".", ",") if LANG == "es" else text
         size /= 1024
     return f"{size} B"
 
@@ -151,7 +155,7 @@ class App:
         self.banner = tk.Frame(outer, bg=ACCENT_SOFT, padx=14, pady=10, highlightthickness=1, highlightbackground="#c9cffd")
         self.banner_label = self._label(self.banner, "", size=10, color=TEXT, bold=True)
         self.banner_label.pack(side="left")
-        self.banner_button = self._button(self.banner, "Actualizar", self.start_update, primary=True)
+        self.banner_button = self._button(self.banner, tr("Actualizar", "Update"), self.start_update, primary=True)
         self.banner_button.config(pady=5, padx=14)
         self.banner_button.pack(side="right")
 
@@ -170,17 +174,20 @@ class App:
         # Columna izquierda: QR
         left = tk.Frame(outer, bg=BG)
         left.grid(row=2, column=0, sticky="n", padx=(0, 22))
-        self._label(left, "Escanea este código con la cámara de tu móvil", size=11, color=MUTED).pack(pady=(0, 12))
+        self._label(left, tr("Escanea este código con la cámara de tu móvil", "Scan this code with your phone's camera"), size=11, color=MUTED).pack(pady=(0, 12))
         qr_card = self._card(left, padx=18, pady=18)
         qr_card.pack()
         self.canvas = tk.Canvas(qr_card, width=QR_SIZE, height=QR_SIZE, bg=CARD, highlightthickness=0)
         self.canvas.pack()
         self.url_label = self._label(qr_card, size=9, color=MUTED, wraplength=QR_SIZE)
         self.url_label.pack(pady=(10, 0))
-        self.retry_button = self._button(qr_card, "Reintentar", self.refresh_qr, primary=True)
+        self.retry_button = self._button(qr_card, tr("Reintentar", "Try again"), self.refresh_qr, primary=True)
         self._label(
             left,
-            "El móvil tiene que estar conectado a la misma wifi que este ordenador.",
+            tr(
+                "El móvil tiene que estar conectado a la misma wifi que este ordenador.",
+                "Your phone must be connected to the same Wi-Fi as this computer.",
+            ),
             size=9,
             color=MUTED,
             wraplength=300,
@@ -189,8 +196,8 @@ class App:
         # Columna derecha: galería de lo recibido
         right = self._card(outer, padx=18, pady=16)
         right.grid(row=2, column=1, sticky="nsew")
-        self._label(right, "Fotos recibidas", size=13, bold=True).pack(anchor="w")
-        self.status_label = self._label(right, "Esperando fotos…", size=10, color=MUTED)
+        self._label(right, tr("Fotos recibidas", "Received photos"), size=13, bold=True).pack(anchor="w")
+        self.status_label = self._label(right, tr("Esperando fotos…", "Waiting for photos…"), size=10, color=MUTED)
         self.status_label.pack(anchor="w", pady=(2, 10))
 
         grid_size = GALLERY_COLUMNS * (TILE + 8)
@@ -202,7 +209,7 @@ class App:
 
         folder_box = tk.Frame(right, bg=CARD)
         folder_box.pack(fill="x", pady=(12, 0))
-        self._label(folder_box, "Se guardan en:", size=9, color=MUTED).pack(anchor="w")
+        self._label(folder_box, tr("Se guardan en:", "Saved to:"), size=9, color=MUTED).pack(anchor="w")
         self.folder_label = self._label(
             folder_box, str(self.storage.dest_dir), size=9, wraplength=grid_size, justify="left"
         )
@@ -210,10 +217,10 @@ class App:
 
         buttons = tk.Frame(right, bg=CARD)
         buttons.pack(anchor="w", pady=(12, 0))
-        self._button(buttons, "Abrir carpeta", lambda: open_path(self.storage.dest_dir), primary=True).pack(
+        self._button(buttons, tr("Abrir carpeta", "Open folder"), lambda: open_path(self.storage.dest_dir), primary=True).pack(
             side="left", padx=(0, 8)
         )
-        self._button(buttons, "Cambiar carpeta", self.change_folder).pack(side="left")
+        self._button(buttons, tr("Cambiar carpeta", "Change folder"), self.change_folder).pack(side="left")
 
         self._render_gallery()
 
@@ -237,7 +244,10 @@ class App:
         self.canvas.create_text(
             QR_SIZE / 2,
             QR_SIZE / 2,
-            text="No estás conectado a ninguna red.\n\nConecta este ordenador a la wifi\n(o por cable al router).",
+            text=tr(
+                "No estás conectado a ninguna red.\n\nConecta este ordenador a la wifi\n(o por cable al router).",
+                "You're not connected to any network.\n\nConnect this computer to the Wi-Fi\n(or to the router with a cable).",
+            ),
             font=(FONT, 11),
             fill=MUTED,
             justify="center",
@@ -251,7 +261,7 @@ class App:
         self.current_url = url
         if url:
             self._draw_qr(url)
-            where = "Se abre en photobridge.es · " if self.config.qr_via_web else ""
+            where = tr("Se abre en photobridge.es · ", "Opens photobridge.es · ") if self.config.qr_via_web else ""
             self.url_label.config(text=f"{where}{ip}:{self.server.port}")
             self.retry_button.pack_forget()
         else:
@@ -281,7 +291,7 @@ class App:
             empty.pack_propagate(False)
             self._label(
                 empty,
-                "Aquí verás las fotos y vídeos\nque envíes desde el móvil",
+                tr("Aquí verás las fotos y vídeos\nque envíes desde el móvil", "The photos and videos you send\nfrom your phone will show up here"),
                 size=10,
                 color=MUTED,
                 justify="center",
@@ -290,7 +300,7 @@ class App:
             return
         for index, item in enumerate(self.gallery):
             self._tile(item).grid(row=index // GALLERY_COLUMNS, column=index % GALLERY_COLUMNS, padx=4, pady=4)
-        self.gallery_hint.config(text="Haz clic en una foto para abrirla.")
+        self.gallery_hint.config(text=tr("Haz clic en una foto para abrirla.", "Click a photo to open it."))
 
     def _tile(self, item: dict) -> tk.Frame:
         path: Path = item["path"]
@@ -306,7 +316,7 @@ class App:
         content.pack(expand=True)
         widgets = [tile, content]
         if is_video:
-            badge = tk.Label(tile, text="▶ vídeo", bg=TEXT, fg="white", font=(FONT, 8, "bold"), padx=5, pady=1)
+            badge = tk.Label(tile, text=tr("▶ vídeo", "▶ video"), bg=TEXT, fg="white", font=(FONT, 8, "bold"), padx=5, pady=1)
             badge.place(x=5, rely=1.0, y=-5, anchor="sw")
             widgets.append(badge)
         for widget in widgets:
@@ -317,7 +327,7 @@ class App:
         if path.exists():
             open_path(path)
         else:
-            messagebox.showinfo("PhotoBridge", f"{path.name} ya no está en la carpeta.", parent=self.root)
+            messagebox.showinfo("PhotoBridge", tr(f"{path.name} ya no está en la carpeta.", f"{path.name} is no longer in the folder."), parent=self.root)
 
     def _thumbnail_worker(self) -> None:
         init_thread()
@@ -345,7 +355,8 @@ class App:
 
     def change_folder(self) -> None:
         chosen = filedialog.askdirectory(
-            title="¿Dónde quieres guardar las fotos?", initialdir=str(self.storage.dest_dir)
+            title=tr("¿Dónde quieres guardar las fotos?", "Where do you want to save the photos?"),
+            initialdir=str(self.storage.dest_dir),
         )
         if not chosen:
             return
@@ -364,12 +375,18 @@ class App:
 
     def _offer_update(self, release: updater.Release) -> None:
         self.release = release
-        self.banner_label.config(text=f"Hay una versión nueva de PhotoBridge: v{release.version}")
+        self.banner_label.config(
+            text=tr(f"Hay una versión nueva de PhotoBridge: v{release.version}", f"A new version of PhotoBridge is available: v{release.version}")
+        )
         self.banner.grid(row=0, column=0, columnspan=2, sticky="ew", pady=(0, 14))
         wants = messagebox.askyesno(
-            "Actualización disponible",
-            f"Hay una versión nueva de PhotoBridge (v{release.version}). Ahora tienes la v{__version__}.\n\n"
-            "¿Quieres actualizar ahora? Tarda unos segundos y PhotoBridge se volverá a abrir solo.",
+            tr("Actualización disponible", "Update available"),
+            tr(
+                f"Hay una versión nueva de PhotoBridge (v{release.version}). Ahora tienes la v{__version__}.\n\n"
+                "¿Quieres actualizar ahora? Tarda unos segundos y PhotoBridge se volverá a abrir solo.",
+                f"A new version of PhotoBridge is available (v{release.version}). You have v{__version__}.\n\n"
+                "Update now? It takes a few seconds and PhotoBridge will reopen by itself.",
+            ),
             parent=self.root,
         )
         if wants:
@@ -384,8 +401,8 @@ class App:
             webbrowser.open(release.page)
             return
         self.updating = True
-        self.banner_button.config(state="disabled", text="Actualizando…")
-        self.banner_label.config(text="Descargando la actualización… 0 %")
+        self.banner_button.config(state="disabled", text=tr("Actualizando…", "Updating…"))
+        self.banner_label.config(text=tr("Descargando la actualización… 0 %", "Downloading the update… 0%"))
 
         def work() -> None:
             try:
@@ -403,9 +420,9 @@ class App:
             updater.install(new_file, exe)
         except OSError as exc:
             new_file.unlink(missing_ok=True)
-            self._update_failed(f"no se pudo reemplazar el programa ({exc})")
+            self._update_failed(tr(f"no se pudo reemplazar el programa ({exc})", f"couldn't replace the program ({exc})"))
             return
-        self.banner_label.config(text="Reiniciando PhotoBridge…")
+        self.banner_label.config(text=tr("Reiniciando PhotoBridge…", "Restarting PhotoBridge…"))
         self.root.update_idletasks()
         self.server.shutdown()
         self.server.server_close()
@@ -414,11 +431,14 @@ class App:
 
     def _update_failed(self, error: str) -> None:
         self.updating = False
-        self.banner_button.config(state="normal", text="Reintentar")
-        self.banner_label.config(text="No se pudo actualizar")
+        self.banner_button.config(state="normal", text=tr("Reintentar", "Try again"))
+        self.banner_label.config(text=tr("No se pudo actualizar", "Couldn't update"))
         if messagebox.askyesno(
-            "No se pudo actualizar",
-            f"La actualización ha fallado: {error}.\n\n¿Quieres abrir la página de descarga para bajarla a mano?",
+            tr("No se pudo actualizar", "Couldn't update"),
+            tr(
+                f"La actualización ha fallado: {error}.\n\n¿Quieres abrir la página de descarga para bajarla a mano?",
+                f"The update failed: {error}.\n\nOpen the download page to get it manually?",
+            ),
             parent=self.root,
         ):
             webbrowser.open(self.release.page if self.release else updater.RELEASES_PAGE)
@@ -448,7 +468,7 @@ class App:
                 self._offer_update(data["release"])
             elif kind == "update_progress":
                 percent = int(data["done"] * 100 / max(1, data["total"]))
-                self.banner_label.config(text=f"Descargando la actualización… {percent} %")
+                self.banner_label.config(text=tr(f"Descargando la actualización… {percent} %", f"Downloading the update… {percent}%"))
             elif kind == "update_ready":
                 self._finish_update(data["file"], data["exe"])
                 return  # la ventana se ha cerrado
@@ -459,13 +479,19 @@ class App:
     def _update_status(self) -> None:
         parts = []
         if self.received_count:
-            noun = "archivo recibido" if self.received_count == 1 else "archivos recibidos"
+            noun = (
+                tr("archivo recibido", "file received")
+                if self.received_count == 1
+                else tr("archivos recibidos", "files received")
+            )
             parts.append(f"✔ {self.received_count} {noun} ({_format_size(self.received_bytes)})")
         if self.skipped_count:
             parts.append(
-                "1 ya estaba en el ordenador"
+                tr("1 ya estaba en el ordenador", "1 already on this computer")
                 if self.skipped_count == 1
-                else f"{self.skipped_count} ya estaban en el ordenador"
+                else tr(
+                    f"{self.skipped_count} ya estaban en el ordenador", f"{self.skipped_count} already on this computer"
+                )
             )
         self.status_label.config(text=" · ".join(parts), fg=OK if self.received_count else MUTED)
 

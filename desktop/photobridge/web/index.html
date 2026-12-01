@@ -19,7 +19,7 @@
       <img src="/static/icon.svg" alt="" width="34" height="34">
       <span>Photo<b>Bridge</b></span>
     </div>
-    <p id="computer" class="status">Conectando…</p>
+    <p id="computer" class="status" data-en="Connecting…">Conectando…</p>
   </header>
 
   <main>
@@ -33,15 +33,28 @@
           <svg viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
         </div>
       </div>
-      <h1>Pasa tus fotos al <span class="gradient">ordenador</span></h1>
-      <p class="lead">Elige las fotos y vídeos que quieras. Llegan en su calidad original, directos por tu wifi.</p>
+      <h1 data-en="Send your photos to your <span class=&quot;gradient&quot;>computer</span>">Pasa tus fotos al <span class="gradient">ordenador</span></h1>
+      <p class="lead" data-en="Pick any photos and videos you like. They arrive in original quality, straight over your Wi-Fi.">Elige las fotos y vídeos que quieras. Llegan en su calidad original, directos por tu wifi.</p>
 
       <details id="ios-tips" class="tips" hidden>
         <summary>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-          iPhone: Live Photos y vídeos en calidad original
+          <span data-en="iPhone: Live Photos and original-quality videos">iPhone: Live Photos y vídeos en calidad original</span>
         </summary>
-        <div class="tips-body">
+        <div class="tips-body" data-en="
+          <h3>Live Photos</h3>
+          <p>From the browser, the iPhone only hands over the <b>photo</b> of a Live Photo, not its motion. To keep the motion too:</p>
+          <ol>
+            <li>In <b>Photos</b>, open the Live Photo.</li>
+            <li>Tap <b>Share</b> → <b>Save as Video</b>.</li>
+            <li>Send that video here along with the photo.</li>
+          </ol>
+          <h3>Uncompressed videos</h3>
+          <p>When you pick videos from the photo library, the iPhone may lower their quality. To send them as they are:</p>
+          <ol>
+            <li>In <b>Photos</b>, select them and tap <b>Share</b> → <b>Save to Files</b>.</li>
+            <li>Here, tap <b>Choose from Files</b>, open the Files app and select them.</li>
+          </ol>">
           <h3>Live Photos</h3>
           <p>Desde el navegador, el iPhone solo entrega la <b>foto</b> de una Live Photo, no su movimiento. Para conservarlo también:</p>
           <ol>
@@ -70,7 +83,7 @@
           </div>
           <button class="chip" id="add-more" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-            Añadir
+            <span data-en="Add">Añadir</span>
           </button>
         </div>
 
@@ -78,8 +91,8 @@
         <div class="summary-sending">
           <div class="big-percent"><span id="progress-percent">0</span><small>%</small></div>
           <div class="sending-info">
-            <h2>Enviando <span id="progress-count"></span></h2>
-            <p class="speed" id="progress-speed">Preparando…</p>
+            <h2><span data-en="Sending">Enviando</span> <span id="progress-count"></span></h2>
+            <p class="speed" id="progress-speed" data-en="Getting ready…">Preparando…</p>
           </div>
           <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="progress-bar" class="progress-bar"></div></div>
           <p class="reconnecting" id="progress-detail" hidden></p>
@@ -107,17 +120,17 @@
       <label class="btn btn-primary btn-big">
         <input id="file-input" type="file" accept="image/*,video/*,image/heic,image/heif" multiple hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
-        Elegir fotos
+        <span data-en="Choose photos">Elegir fotos</span>
       </label>
       <label class="btn btn-ghost">
         <input id="file-input-files" type="file" multiple hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
-        Elegir desde Archivos
+        <span data-en="Choose from Files">Elegir desde Archivos</span>
       </label>
     </div>
 
     <div class="actions actions-review">
-      <button class="btn btn-ghost btn-icon" id="repick-button" type="button" aria-label="Empezar de nuevo">
+      <button class="btn btn-ghost btn-icon" id="repick-button" type="button" aria-label="Empezar de nuevo" data-en-label="Start over">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </button>
       <button id="send-button" class="btn btn-primary btn-big" type="button">
@@ -129,20 +142,21 @@
     <div class="actions actions-sending">
       <p class="notice">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
-        Deja esta página abierta. Si se bloquea la pantalla o se corta la wifi, seguirá donde se quedó.
+        <span data-en="Keep this page open. If the screen locks or the Wi-Fi drops, it will pick up where it left off.">Deja esta página abierta. Si se bloquea la pantalla o se corta la wifi, seguirá donde se quedó.</span>
       </p>
     </div>
 
     <div class="actions actions-done">
-      <button id="retry-button" class="btn btn-ghost" type="button" hidden>Reintentar los que fallaron</button>
+      <button id="retry-button" class="btn btn-ghost" type="button" hidden data-en="Retry the failed ones">Reintentar los que fallaron</button>
       <button id="more-button" class="btn btn-primary btn-big" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-        Enviar más fotos
+        <span data-en="Send more photos">Enviar más fotos</span>
       </button>
     </div>
   </footer>
 
   <div class="confetti" id="confetti" aria-hidden="true"></div>
+  <script src="/static/i18n.js"></script>
   <script src="/static/app.js"></script>
 </body>
 </html>

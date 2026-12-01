@@ -1,6 +1,9 @@
 ---
 import { APP_SIZE, DOWNLOAD_URL } from "../config";
 import Icon from "./Icon.astro";
+import { t } from "../i18n";
+
+const s = t(Astro.url).final;
 ---
 
 <section class="section final">
@@ -8,13 +11,13 @@ import Icon from "./Icon.astro";
     <div class="panel" data-reveal>
       <div class="glow" aria-hidden="true"></div>
       <img class="mark" src="/logo.svg" alt="" width="84" height="84" />
-      <h2>¿Listo para pasar tus fotos?</h2>
-      <p>Descárgalo gratis, ábrelo y en un minuto tendrás tus fotos en el ordenador.</p>
+      <h2>{s.title}</h2>
+      <p>{s.text}</p>
       <a class="btn btn-white" href={DOWNLOAD_URL} download>
         <Icon name="download" />
-        Descargar para Windows
+        {s.download}
       </a>
-      <small>Gratis · {APP_SIZE} · Windows 10 y 11</small>
+      <small>{s.fine(APP_SIZE)}</small>
     </div>
   </div>
 </section>

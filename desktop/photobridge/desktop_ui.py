@@ -27,6 +27,7 @@ from urllib.parse import SplitResult, parse_qs
 
 from . import __version__, updater
 from .config import Config, phone_links
+from .i18n import LANG, tr
 from .network import get_lan_ip
 from .qr import qr_matrix
 from .server import WEB_DIR, PhotoBridgeServer
@@ -55,7 +56,7 @@ def device_label(user_agent: str) -> str:
         return "iPad"
     if "Android" in ua:
         return "Android"
-    return "Móvil"
+    return tr("Móvil", "Phone")
 
 
 def qr_svg(data: str) -> bytes:
@@ -566,7 +567,7 @@ def run_desktop(config: Config, server: PhotoBridgeServer, storage: Storage) -> 
         threading.Thread(target=controller.check_updates, name="photobridge-updates", daemon=True).start()
 
     try:
-        window = launch_window(browser, f"http://127.0.0.1:{server.port}/desktop?k={controller.key}")
+        window = launch_window(browser, f"http://127.0.0.1:{server.port}/desktop?k={controller.key}&lang={LANG}")
     except OSError:
         server.desktop = None
         return False
@@ -580,7 +581,9 @@ def run_desktop(config: Config, server: PhotoBridgeServer, storage: Storage) -> 
     def choose_folder() -> None:
         root.attributes("-topmost", True)
         chosen = filedialog.askdirectory(
-            parent=root, title="¿Dónde quieres guardar las fotos?", initialdir=str(storage.dest_dir)
+            parent=root,
+            title=tr("¿Dónde quieres guardar las fotos?", "Where do you want to save the photos?"),
+            initialdir=str(storage.dest_dir),
         )
         root.attributes("-topmost", False)
         if chosen:
@@ -603,7 +606,7 @@ def run_desktop(config: Config, server: PhotoBridgeServer, storage: Storage) -> 
                 except OSError as exc:
                     data["file"].unlink(missing_ok=True)
                     controller._update_busy = False
-                    controller.publish("update_error", {"message": f"no se pudo reemplazar el programa ({exc})"})
+                    controller.publish("update_error", {"message": tr(f"no se pudo reemplazar el programa ({exc})", f"couldn't replace the program ({exc})")})
                     continue
                 controller.publish("closing", {})
                 outcome["relaunch"] = data["exe"]

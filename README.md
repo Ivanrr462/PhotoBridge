@@ -17,6 +17,8 @@
 
 <a href="https://github.com/Ivanrr462/PhotoBridge/releases/latest/download/PhotoBridge.exe"><img alt="Descargar para Windows" src="https://img.shields.io/badge/%E2%AC%87%20Descargar%20para%20Windows-PhotoBridge.exe-4353ff?style=for-the-badge"></a>
 
+**Español** · [English](README.en.md)
+
 [Cómo funciona](#cómo-funciona) · [Capturas](#capturas) · [Desarrollo](#desarrollo) · [Publicar una versión](#publicar-una-versión) · [Releases](https://github.com/Ivanrr462/PhotoBridge/releases)
 
 <br>
@@ -49,6 +51,7 @@ Pasar fotos del móvil al ordenador sigue siendo un lío para mucha gente: cable
 | **Borrar sin miedo** | Borra una foto o una selección desde la propia ventana. Van a la Papelera de reciclaje, así que se pueden recuperar. |
 | **Subida visual en el móvil** | Cada miniatura muestra su propio progreso y su ✓ al llegar, con el porcentaje total, la velocidad y el tiempo restante. |
 | **Se actualiza solo** | Al abrirlo, avisa si hay una versión nueva y se actualiza con un clic: descarga, comprueba y se reinicia. |
+| **Español e inglés** | La app sigue el idioma de Windows y del móvil; la web está en [photobridge.es](https://www.photobridge.es) y [photobridge.es/en](https://www.photobridge.es/en/). |
 | **Un solo `.exe`** | Unos 11 MB, sin instalador y sin necesidad de tener Python. |
 | **Seguro por defecto** | Clave secreta en el QR, solo acepta conexiones de la red local y nunca sobrescribe archivos. |
 
@@ -176,6 +179,7 @@ PhotoBridge/
 │   │   ├── metadata.py         Fecha de captura desde EXIF, HEIC y MOV/MP4
 │   │   ├── desktop_ui.py       Ventana del PC: página HTML en Edge (modo app) y eventos en directo
 │   │   ├── gui.py              Ventana clásica de Tkinter (respaldo si no hay Edge)
+│   │   ├── i18n.py             Detección del idioma (español o inglés)
 │   │   ├── thumbs.py           Miniaturas con la API del Explorador de Windows
 │   │   ├── trash.py            Enviar archivos a la Papelera de reciclaje
 │   │   ├── updater.py          Comprobación, descarga e instalación de versiones nuevas
@@ -185,7 +189,7 @@ PhotoBridge/
 │   │   └── web/                Página del móvil y ventana del PC (HTML, CSS y JS sin dependencias)
 │   ├── tests/                  Tests con unittest
 │   └── build.ps1               Tests + PyInstaller → dist/PhotoBridge.exe
-├── landing/                    Web pública de descarga (Astro)
+├── landing/                    Web pública de descarga (Astro, español en / e inglés en /en/)
 ├── branding/                   Logo en SVG y script para exportar PNG e .ico
 ├── docs/screenshots/           Capturas de este README
 └── .github/workflows/          Compilación y publicación de releases
@@ -209,8 +213,11 @@ python -m venv .venv
 | Ventana clásica (sin Edge) | `.\.venv\Scripts\python.exe -m photobridge --classic` |
 | Modo consola (QR en la terminal) | `.\.venv\Scripts\python.exe -m photobridge --no-gui` |
 | Otro puerto o carpeta | `... -m photobridge --port 9000 --dest D:\Fotos` |
+| Forzar un idioma | `$env:PHOTOBRIDGE_LANG = "en"` antes de abrirlo |
 | Tests | `.\.venv\Scripts\python.exe -m unittest discover -s tests -t .` |
 | Generar `PhotoBridge.exe` | `.\build.ps1` |
+
+Para traducir un texto de la página del móvil o de la ventana, añade la versión inglesa junto a la española: `data-en="…"` en el HTML o `t("es", "en")` en el JavaScript (ver [`web/i18n.js`](desktop/photobridge/web/i18n.js)). En Python, `tr("es", "en")` de [`i18n.py`](desktop/photobridge/i18n.py).
 
 ### Landing
 
@@ -223,7 +230,7 @@ npm run dev      # http://localhost:4321
 npm run build    # sitio estático en landing/dist
 ```
 
-Los botones de descarga apuntan a `releases/latest/download/PhotoBridge.exe` (definido en [`landing/src/config.ts`](landing/src/config.ts)). GitHub redirige ese enlace al `.exe` de la última release, así que el navegador lo descarga directamente.
+Todos los textos de la web, en los dos idiomas, están en [`landing/src/i18n.ts`](landing/src/i18n.ts). Los botones de descarga apuntan a `releases/latest/download/PhotoBridge.exe` (definido en [`landing/src/config.ts`](landing/src/config.ts)). GitHub redirige ese enlace al `.exe` de la última release, así que el navegador lo descarga directamente.
 
 #### Publicación en Vercel
 

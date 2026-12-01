@@ -1,59 +1,59 @@
 ---
 import Icon from "./Icon.astro";
+import { t } from "../i18n";
+
+const s = t(Astro.url).features;
 ---
 
 <section id="ventajas" class="section">
   <div class="container">
     <div class="section-head" data-reveal>
-      <span class="eyebrow">Ventajas</span>
-      <h2>Pensado para que <span class="gradient-text">cualquiera</span> pueda usarlo</h2>
-      <p>Sin menús raros ni ajustes complicados: solo pasar tus fotos, rápido y en privado.</p>
+      <span class="eyebrow">{s.eyebrow}</span>
+      <h2 set:html={s.titleHtml} />
+      <p>{s.subtitle}</p>
     </div>
 
     <div class="bento">
       <article class="card card-privacy" data-reveal>
         <div class="card-copy">
           <span class="icon"><Icon name="home" /></span>
-          <h3>Tus fotos no salen de casa</h3>
-          <p>
-            Van directas del móvil al ordenador por tu wifi. No pasan por ningún servidor, no se suben a la nube y nadie
-            más puede verlas.
-          </p>
+          <h3>{s.privacyTitle}</h3>
+          <p>{s.privacyText}</p>
         </div>
         <div class="house" aria-hidden="true">
           <div class="house-zone">
-            <span class="zone-label"><Icon name="wifi" size={14} /> Tu wifi</span>
+            <span class="zone-label"><Icon name="wifi" size={14} /> {s.yourWifi}</span>
             <div class="device"><Icon name="phone" size={30} strokeWidth={1.8} /></div>
             <div class="link"><span></span><span></span><span></span></div>
             <div class="device"><Icon name="monitor" size={30} strokeWidth={1.8} /></div>
           </div>
-          <div class="cloud"><Icon name="cloudOff" size={22} /> Internet</div>
+          <div class="cloud"><Icon name="cloudOff" size={22} /> {s.internet}</div>
         </div>
       </article>
 
       <article class="card" data-reveal style="--delay: 80ms">
         <span class="icon"><Icon name="userX" /></span>
-        <h3>Sin cuentas ni contraseñas</h3>
-        <p>No te registras en nada ni das tu correo. Escaneas y listo.</p>
+        <h3>{s.accountsTitle}</h3>
+        <p>{s.accountsText}</p>
       </article>
 
       <article class="card" data-reveal>
         <span class="icon"><Icon name="image" /></span>
-        <h3>Calidad original</h3>
-        <p>PhotoBridge no comprime nada y conserva la fecha en que se hizo cada foto o vídeo, también en el iPhone.</p>
+        <h3>{s.qualityTitle}</h3>
+        <p>{s.qualityText}</p>
         <div class="chips"><span>JPG</span><span>HEIC</span><span>PNG</span><span>MP4</span><span>MOV</span></div>
       </article>
 
       <article class="card" data-reveal style="--delay: 80ms">
         <span class="icon"><Icon name="zap" /></span>
-        <h3>A la velocidad de tu wifi</h3>
-        <p>Envía varias fotos a la vez y los vídeos grandes por partes. Si se corta, sigue donde se quedó y nunca duplica lo que ya está en el ordenador.</p>
+        <h3>{s.speedTitle}</h3>
+        <p>{s.speedText}</p>
       </article>
 
       <article class="card" data-reveal style="--delay: 160ms">
         <span class="icon"><Icon name="shield" /></span>
-        <h3>Solo tu móvil puede enviar</h3>
-        <p>El QR lleva una clave secreta única. Sin ella, tu ordenador rechaza cualquier envío.</p>
+        <h3>{s.secureTitle}</h3>
+        <p>{s.secureText}</p>
       </article>
     </div>
   </div>

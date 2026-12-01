@@ -1,34 +1,24 @@
 ---
 import Icon from "./Icon.astro";
 
-const before = [
-  "Buscar el cable y el adaptador, y esperar a que el ordenador reconozca el móvil",
-  "Enviarte las fotos por WhatsApp y que lleguen comprimidas",
-  "Mandártelas por correo de cinco en cinco",
-  "Subirlas a la nube para volver a descargarlas",
-];
+import { t } from "../i18n";
 
-const after = [
-  "Escaneas un QR y ya estás conectado",
-  "Fotos y vídeos en calidad original",
-  "Cientos de fotos de una vez",
-  "Todo se queda en tu casa",
-];
+const s = t(Astro.url).compare;
 ---
 
 <section class="section compare-section">
   <div class="container">
     <div class="section-head" data-reveal>
-      <span class="eyebrow">Antes y después</span>
-      <h2>Olvídate de los <span class="gradient-text">apaños de siempre</span></h2>
+      <span class="eyebrow">{s.eyebrow}</span>
+      <h2 set:html={s.titleHtml} />
     </div>
 
     <div class="compare">
       <div class="col col-before" data-reveal>
-        <h3>Hasta ahora</h3>
+        <h3>{s.beforeTitle}</h3>
         <ul>
           {
-            before.map((text) => (
+            s.before.map((text) => (
               <li>
                 <span class="mark mark-x">
                   <Icon name="x" size={14} strokeWidth={3} />
@@ -43,11 +33,11 @@ const after = [
       <div class="col col-after" data-reveal style="--delay: 120ms">
         <h3>
           <img src="/logo.svg" alt="" width="28" height="28" />
-          Con PhotoBridge
+          {s.afterTitle}
         </h3>
         <ul>
           {
-            after.map((text) => (
+            s.after.map((text) => (
               <li>
                 <span class="mark mark-ok">
                   <Icon name="check" size={14} strokeWidth={3} />

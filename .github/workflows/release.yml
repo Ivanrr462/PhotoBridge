@@ -48,3 +48,21 @@ jobs:
             - Si el navegador avisa de que el archivo «no se descarga habitualmente», elige **Conservar**.
             - Si Windows muestra «Windows protegió su PC», pulsa **Más información → Ejecutar de todas formas**.
             - Si aparece el Firewall de Windows, marca **Redes privadas** y pulsa **Permitir acceso**.
+
+            ---
+
+            ## Download (English)
+
+            👉 **[PhotoBridge.exe](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/PhotoBridge.exe)** · Windows 10 and 11 · no installation needed
+
+            ## How to use it
+
+            1. Open `PhotoBridge.exe` on your computer. A QR code appears.
+            2. Scan it with your phone's camera (connected to the **same Wi-Fi**).
+            3. Pick your photos and tap **Send**. They arrive in `Pictures\PhotoBridge`.
+
+            ## The first time
+
+            - If your browser says the file “isn't commonly downloaded”, choose **Keep**.
+            - If Windows shows “Windows protected your PC”, click **More info → Run anyway**.
+            - If the Windows Firewall appears, tick **Private networks** and click **Allow access**.

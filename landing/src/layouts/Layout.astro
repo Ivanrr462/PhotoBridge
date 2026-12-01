@@ -2,27 +2,27 @@
 import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource-variable/inter";
 import "../styles/global.css";
+import { getLang, homePath, LANGS, strings } from "../i18n";
 
-interface Props {
-  title: string;
-  description: string;
-}
-
-const { title, description } = Astro.props;
+const lang = getLang(Astro.url);
+const { title, description, locale } = strings[lang].meta;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(homePath(l), Astro.site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(homePath("es"), Astro.site)} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="PhotoBridge" />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale" content={locale} />
+    {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={strings[l].meta.locale} />)}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL("/og-image.png", Astro.site)} />

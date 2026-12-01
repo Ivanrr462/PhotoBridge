@@ -39,12 +39,13 @@
       bytes /= 1024;
       i++;
     }
-    return (i === 0 ? bytes.toFixed(0) : bytes.toFixed(1)).replace(".", ",") + " " + units[i];
+    const text = i === 0 ? bytes.toFixed(0) : bytes.toFixed(1);
+    return (PB_LANG === "es" ? text.replace(".", ",") : text) + " " + units[i];
   }
 
   function formatDate(ms) {
     if (!ms) return "";
-    return new Date(ms).toLocaleString("es-ES", { dateStyle: "medium", timeStyle: "short" });
+    return new Date(ms).toLocaleString(t("es-ES", "en-GB"), { dateStyle: "medium", timeStyle: "short" });
   }
 
   function plural(n, one, many) {
@@ -53,7 +54,7 @@
 
   function folderShortName(path) {
     const parts = (path || "").split(/[\\/]/).filter(Boolean);
-    return parts.slice(-2).join(" › ") || "Carpeta";
+    return parts.slice(-2).join(" › ") || t("Carpeta", "Folder");
   }
 
   async function action(name, extra = {}) {
@@ -101,7 +102,9 @@
     if (state.devices.length) {
       const unique = [...new Set(state.devices)];
       $("device-name").textContent =
-        state.devices.length === 1 ? `${unique[0]} conectado` : `${state.devices.length} móviles conectados`;
+        state.devices.length === 1
+          ? t(`${unique[0]} conectado`, `${unique[0]} connected`)
+          : t(`${state.devices.length} móviles conectados`, `${state.devices.length} phones connected`);
       pill.hidden = false;
     } else {
       pill.hidden = true;
@@ -121,10 +124,12 @@
     $("phone-url").textContent = !direct
       ? ""
       : useDirect
-        ? `Código directo · ${host}`
-        : `Se abre en photobridge.es y conecta con este ordenador (${host})`;
+        ? t(`Código directo · ${host}`, `Direct code · ${host}`)
+        : t(`Se abre en photobridge.es y conecta con este ordenador (${host})`, `Opens photobridge.es and connects to this computer (${host})`);
     $("qr-mode").hidden = !direct || !viaWeb;
-    $("qr-mode").textContent = useDirect ? "Volver al código de photobridge.es" : "¿No se abre en el móvil? Usar código directo";
+    $("qr-mode").textContent = useDirect
+      ? t("Volver al código de photobridge.es", "Back to the photobridge.es code")
+      : t("¿No se abre en el móvil? Usar código directo", "Not opening on your phone? Use the direct code");
     if (direct) {
       const target = useDirect ? direct : state.qrUrl;
       const src = withKey(`/desktop/qr.svg?v=${encodeURIComponent(target)}${useDirect ? "&mode=direct" : ""}`);
@@ -137,7 +142,7 @@
 
   function renderFolder() {
     $("folder-name").textContent = folderShortName(state.folder);
-    $("folder-path").textContent = state.folder ? `Se guardan en ${state.folder}` : "";
+    $("folder-path").textContent = state.folder ? t(`Se guardan en ${state.folder}`, `Saved to ${state.folder}`) : "";
   }
 
   function renderStats() {
@@ -146,9 +151,9 @@
     const bytes = state.items.reduce((sum, i) => sum + (i.skipped ? 0 : i.size), 0);
     const skipped = state.items.filter((i) => i.skipped).length;
     const stats = [];
-    if (photos) stats.push([photos, photos === 1 ? "foto" : "fotos"]);
-    if (videos) stats.push([videos, videos === 1 ? "vídeo" : "vídeos"]);
-    if (bytes) stats.push([formatSize(bytes), "recibidos"]);
+    if (photos) stats.push([photos, photos === 1 ? t("foto", "photo") : t("fotos", "photos")]);
+    if (videos) stats.push([videos, videos === 1 ? t("vídeo", "video") : t("vídeos", "videos")]);
+    if (bytes) stats.push([formatSize(bytes), t("recibidos", "received")]);
     $("stats").replaceChildren(
       ...stats.map(([value, label]) => {
         const el = document.createElement("span");
@@ -162,9 +167,12 @@
 
     const total = state.items.length;
     $("summary").textContent = total
-      ? `${plural(total, "archivo", "archivos")} en esta sesión` +
-        (skipped ? ` · ${plural(skipped, "ya estaba", "ya estaban")} en el ordenador` : "")
-      : "Elige fotos en el móvil y aparecerán aquí al instante.";
+      ? t(
+          `${plural(total, "archivo", "archivos")} en esta sesión` +
+            (skipped ? ` · ${plural(skipped, "ya estaba", "ya estaban")} en el ordenador` : ""),
+          `${plural(total, "file", "files")} this session` + (skipped ? ` · ${skipped} already on this computer` : "")
+        )
+      : t("Elige fotos en el móvil y aparecerán aquí al instante.", "Pick photos on your phone and they'll show up here instantly.");
     $("gallery-hint").hidden = total === 0 || selecting;
     $("select-toggle").hidden = total === 0;
     $("empty").hidden = total > 0;
@@ -178,8 +186,11 @@
     const size = active.reduce((s, a) => s + a.size, 0) || 1;
     const done = active.reduce((s, a) => s + a.offset, 0);
     const percent = Math.min(100, Math.floor((done / size) * 100));
-    $("transfers-title").textContent = `Recibiendo ${plural(active.length, "archivo", "archivos")}`;
-    $("transfers-meta").textContent = `${formatSize(done)} de ${formatSize(size)} · ${percent} %`;
+    $("transfers-title").textContent = t(
+      `Recibiendo ${plural(active.length, "archivo", "archivos")}`,
+      `Receiving ${plural(active.length, "file", "files")}`
+    );
+    $("transfers-meta").textContent = `${formatSize(done)} ${t("de", "of")} ${formatSize(size)} · ${percent} %`;
     $("transfers-bar").style.width = `${percent}%`;
     $("transfers-list").replaceChildren(
       ...active.slice(0, 6).map((a) => {
@@ -197,7 +208,7 @@
     ph.className = "ph";
     ph.innerHTML = item.kind === "video" ? ICONS.video : ICONS.image;
     const label = document.createElement("span");
-    label.textContent = item.ext || "ARCHIVO";
+    label.textContent = item.ext || t("ARCHIVO", "FILE");
     ph.append(label);
     return ph;
   }
@@ -223,20 +234,20 @@
     if (item.kind === "video") {
       const badge = document.createElement("span");
       badge.className = "badge";
-      badge.innerHTML = `${ICONS.play}<span>Vídeo</span>`;
+      badge.innerHTML = `${ICONS.play}<span>${t("Vídeo", "Video")}</span>`;
       el.append(badge);
     }
     if (item.skipped) {
       const badge = document.createElement("span");
       badge.className = "badge skipped";
-      badge.textContent = "Ya estaba";
+      badge.textContent = t("Ya estaba", "Already there");
       el.append(badge);
     }
 
     const check = document.createElement("button");
     check.type = "button";
     check.className = "check";
-    check.title = "Seleccionar";
+    check.title = t("Seleccionar", "Select");
     check.innerHTML = ICONS.check;
     check.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -248,7 +259,7 @@
     const del = document.createElement("button");
     del.type = "button";
     del.className = "tile-delete";
-    del.title = "Borrar";
+    del.title = t("Borrar", "Delete");
     del.innerHTML = ICONS.trash;
     del.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -315,10 +326,12 @@
   function renderSelection() {
     $("selection-bar").hidden = !selecting;
     const n = selected.size;
-    $("selection-count").textContent = n ? plural(n, "seleccionado", "seleccionados") : "Elige fotos";
+    $("selection-count").textContent = n
+      ? t(plural(n, "seleccionado", "seleccionados"), `${n} selected`)
+      : t("Elige fotos", "Pick photos");
     $("delete-selected").disabled = n === 0;
     const all = n === state.items.length && n > 0;
-    $("select-all").textContent = all ? "Quitar selección" : "Seleccionar todo";
+    $("select-all").textContent = all ? t("Quitar selección", "Deselect all") : t("Seleccionar todo", "Select all");
   }
 
   // ---- borrar ----------------------------------------------------------------------
@@ -329,7 +342,9 @@
     if (!ids.length) return;
     pendingDelete = ids;
     const item = ids.length === 1 ? itemById(ids[0]) : null;
-    $("confirm-title").textContent = item ? `¿Borrar «${item.name}»?` : `¿Borrar ${ids.length} archivos?`;
+    $("confirm-title").textContent = item
+      ? t(`¿Borrar «${item.name}»?`, `Delete “${item.name}”?`)
+      : t(`¿Borrar ${ids.length} archivos?`, `Delete ${ids.length} files?`);
     $("confirm-modal").hidden = false;
     $("confirm-ok").focus();
   }
@@ -342,9 +357,14 @@
     const removed = data.removed || [];
     if (removed.length) {
       removeItems(removed);
-      toast(`${plural(removed.length, "archivo movido", "archivos movidos")} a la Papelera`);
+      toast(
+        t(
+          `${plural(removed.length, "archivo movido", "archivos movidos")} a la Papelera`,
+          `${plural(removed.length, "file", "files")} moved to the Recycle Bin`
+        )
+      );
     }
-    if (!ok || removed.length < ids.length) toast("No se pudieron borrar algunos archivos", "error");
+    if (!ok || removed.length < ids.length) toast(t("No se pudieron borrar algunos archivos", "Some files couldn't be deleted"), "error");
     if (selecting && selected.size === 0) setSelecting(false);
   }
 
@@ -396,7 +416,7 @@
     const button = document.createElement("button");
     button.className = "btn btn-primary";
     button.type = "button";
-    button.textContent = "Abrir con otra aplicación";
+    button.textContent = t("Abrir con otra aplicación", "Open with another app");
     button.addEventListener("click", () => action("open", { id: item.id }));
     box.append(button);
     return box;
@@ -410,7 +430,7 @@
 
     $("viewer-name").textContent = item.name;
     $("viewer-meta").textContent = [
-      `${index + 1} de ${list.length}`,
+      `${index + 1} ${t("de", "of")} ${list.length}`,
       formatSize(item.size),
       formatDate(item.taken),
     ]
@@ -431,7 +451,7 @@
       video.playsInline = true;
       video.src = withKey(`/desktop/file/${item.id}`);
       video.onerror = () =>
-        stage.replaceChildren(fallback(item, "Este vídeo usa un formato que la ventana no puede reproducir."));
+        stage.replaceChildren(fallback(item, t("Este vídeo usa un formato que la ventana no puede reproducir.", "This video uses a format the window can't play.")));
       stage.replaceChildren(video);
       return;
     }
@@ -445,7 +465,7 @@
     };
     img.onerror = () => {
       if (viewer.id === item.id)
-        stage.replaceChildren(fallback(item, "Windows no sabe mostrar este formato. Puedes abrirlo con otra aplicación."));
+        stage.replaceChildren(fallback(item, t("Windows no sabe mostrar este formato. Puedes abrirlo con otra aplicación.", "Windows can't display this format. You can open it with another app.")));
     };
     img.addEventListener("click", (e) => toggleZoom(e, img));
     stage.replaceChildren(spinner);
@@ -501,15 +521,18 @@
     const update = state.update;
     $("update-banner").hidden = !update;
     if (!update) return;
-    $("update-text").textContent = `Hay una versión nueva de PhotoBridge: v${update.version}`;
+    $("update-text").textContent = t(`Hay una versión nueva de PhotoBridge: v${update.version}`, `A new version of PhotoBridge is available: v${update.version}`);
     $("update-button").disabled = update.busy;
   }
 
   function askUpdate() {
     if (!state.update || state.update.busy) return;
-    $("update-modal-text").textContent =
+    $("update-modal-text").textContent = t(
       `Ya está disponible la v${state.update.version} (ahora tienes la v${state.update.current}). ` +
-      "Se descarga en unos segundos y PhotoBridge se vuelve a abrir solo.";
+        "Se descarga en unos segundos y PhotoBridge se vuelve a abrir solo.",
+      `v${state.update.version} is now available (you have v${state.update.current}). ` +
+        "It downloads in a few seconds and PhotoBridge reopens by itself."
+    );
     $("update-modal").hidden = false;
   }
 
@@ -517,7 +540,7 @@
     $("update-modal").hidden = true;
     if (state.update) state.update.busy = true;
     $("update-button").disabled = true;
-    $("update-text").textContent = "Preparando la actualización…";
+    $("update-text").textContent = t("Preparando la actualización…", "Preparing the update…");
     action("update");
   }
 
@@ -539,11 +562,11 @@
 
   events.addEventListener("open", () => {
     document.body.classList.add("is-online");
-    $("link-text").textContent = "PhotoBridge en marcha · tus fotos no salen de tu red";
+    $("link-text").textContent = t("PhotoBridge en marcha · tus fotos no salen de tu red", "PhotoBridge is running · your photos never leave your network");
   });
   events.addEventListener("error", () => {
     document.body.classList.remove("is-online");
-    $("link-text").textContent = "Reconectando…";
+    $("link-text").textContent = t("Reconectando…", "Reconnecting…");
   });
 
   events.addEventListener("state", (e) => {
@@ -558,7 +581,7 @@
     const wasConnected = isConnected();
     state.devices = data.devices;
     renderView();
-    if (data.new) toast(`${data.new} conectado`);
+    if (data.new) toast(t(`${data.new} conectado`, `${data.new} connected`));
     if (!wasConnected && isConnected()) $("qr-modal").hidden = true;
   });
 
@@ -597,7 +620,7 @@
   events.addEventListener("folder", (e) => {
     state.folder = JSON.parse(e.data).folder;
     renderFolder();
-    toast("Carpeta cambiada");
+    toast(t("Carpeta cambiada", "Folder changed"));
   });
 
   events.addEventListener("app_error", (e) => {
@@ -614,17 +637,17 @@
     const { percent } = JSON.parse(e.data);
     $("update-bar").hidden = false;
     $("update-bar-fill").style.width = `${percent}%`;
-    $("update-text").textContent = `Descargando la actualización… ${percent} %`;
+    $("update-text").textContent = t(`Descargando la actualización… ${percent} %`, `Downloading the update… ${percent}%`);
   });
 
   events.addEventListener("update_error", (e) => {
     const { message } = JSON.parse(e.data);
     if (state.update) state.update.busy = false;
     $("update-bar").hidden = true;
-    $("update-text").textContent = "No se pudo actualizar";
+    $("update-text").textContent = t("No se pudo actualizar", "Couldn't update");
     $("update-button").disabled = false;
-    $("update-button").textContent = "Reintentar";
-    toast(`La actualización ha fallado: ${message}`, "error");
+    $("update-button").textContent = t("Reintentar", "Try again");
+    toast(t(`La actualización ha fallado: ${message}`, `The update failed: ${message}`), "error");
   });
 
   events.addEventListener("closing", () => {

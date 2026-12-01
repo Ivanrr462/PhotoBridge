@@ -1,31 +1,72 @@
 ---
 import { DOWNLOAD_URL } from "../config";
 import Icon from "./Icon.astro";
+import { getLang, homePath, strings } from "../i18n";
+
+const lang = getLang(Astro.url);
+const s = strings[lang].nav;
+const other = lang === "es" ? "en" : "es";
 ---
 
 <header class="nav" id="nav">
   <div class="container nav-inner">
-    <a href="/" class="brand" aria-label="PhotoBridge, inicio">
+    <a href={homePath(lang)} class="brand" aria-label={s.home}>
       <img src="/logo.svg" alt="" width="36" height="36" />
       <span>Photo<span class="gradient-text">Bridge</span></span>
     </a>
-    <nav class="links" aria-label="Secciones">
-      <a href="#como-funciona">Cómo funciona</a>
-      <a href="#ventajas">Ventajas</a>
-      <a href="#ayuda">Ayuda</a>
+    <nav class="links" aria-label={s.sections}>
+      <a href="#como-funciona">{s.how}</a>
+      <a href="#ventajas">{s.features}</a>
+      <a href="#ayuda">{s.help}</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href={DOWNLOAD_URL} download>
+    <div class="lang" role="group" aria-label={s.language}>
+      <a href={homePath("es")} lang="es" hreflang="es" aria-current={lang === "es" ? "true" : undefined}>ES</a>
+      <a href={homePath("en")} lang="en" hreflang="en" aria-current={lang === "en" ? "true" : undefined}>EN</a>
+    </div>
+    <a class="btn btn-primary btn-sm download" href={DOWNLOAD_URL} download aria-label={s.download}>
       <Icon name="download" />
-      <span>Descargar</span>
+      <span>{s.download}</span>
     </a>
   </div>
 </header>
+
+<div class="lang-hint" id="lang-hint" hidden>
+  <div class="container lang-hint-inner">
+    <span lang={other}>{strings[other].nav.suggestion}</span>
+    <a href={homePath(other)} lang={other} hreflang={other} data-lang-switch>{strings[other].nav.suggestionAction}</a>
+    <button type="button" aria-label="OK" data-lang-dismiss>×</button>
+  </div>
+</div>
 
 <script>
   const nav = document.getElementById("nav");
   const update = () => nav?.classList.toggle("scrolled", window.scrollY > 8);
   update();
   window.addEventListener("scroll", update, { passive: true });
+
+  // Sugiere el otro idioma (sin redirigir) si el navegador está en otro idioma.
+  const KEY = "pb-lang-choice";
+  const pageLang = document.documentElement.lang.startsWith("en") ? "en" : "es";
+  const first = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+  const wanted = /^(es|ca|gl|eu)\b/i.test(first) ? "es" : "en";
+  let chosen: string | null = null;
+  try {
+    chosen = localStorage.getItem(KEY);
+  } catch {}
+  const hint = document.getElementById("lang-hint");
+  if (hint && !chosen && wanted !== pageLang) hint.hidden = false;
+  const remember = (value: string) => {
+    try {
+      localStorage.setItem(KEY, value);
+    } catch {}
+  };
+  document
+    .querySelectorAll<HTMLAnchorElement>(".lang a, [data-lang-switch]")
+    .forEach((a) => a.addEventListener("click", () => remember(a.hreflang)));
+  hint?.querySelector("[data-lang-dismiss]")?.addEventListener("click", () => {
+    hint.hidden = true;
+    remember(pageLang);
+  });
 </script>
 
 <style>
@@ -78,12 +119,75 @@ import Icon from "./Icon.astro";
     background: var(--bg-soft);
   }
 
+  .lang {
+    display: flex;
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+  }
+  .lang a {
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: color 0.2s ease, background-color 0.2s ease;
+  }
+  .lang a:hover {
+    color: var(--text);
+  }
+  .lang a[aria-current] {
+    background: var(--bg-soft);
+    color: var(--text);
+  }
+
+  .lang-hint {
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-soft);
+    font-size: 14px;
+  }
+  .lang-hint[hidden] {
+    display: none;
+  }
+  .lang-hint-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    padding-block: 8px;
+    color: var(--muted);
+  }
+  .lang-hint a {
+    font-weight: 650;
+  }
+  .lang-hint button {
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
   @media (max-width: 760px) {
     .links {
       display: none;
     }
-    .nav-inner > .btn {
+    .lang {
       margin-left: auto;
+    }
+  }
+  @media (max-width: 480px) {
+    .nav-inner {
+      gap: 10px;
+    }
+    .download span {
+      display: none;
+    }
+    .download {
+      padding-inline: 12px;
     }
   }
 </style>

@@ -2,14 +2,17 @@
 import FakeQr from "./FakeQr.astro";
 import Icon from "./Icon.astro";
 import Scene from "./Scene.astro";
+import { t } from "../i18n";
+
+const s = t(Astro.url).steps;
 ---
 
 <section id="como-funciona" class="section steps-section">
   <div class="container">
     <div class="section-head" data-reveal>
-      <span class="eyebrow">Cómo funciona</span>
-      <h2>Tres pasos. <span class="gradient-text">Cero complicaciones.</span></h2>
-      <p>Si sabes hacer una foto con el móvil, sabes usar PhotoBridge.</p>
+      <span class="eyebrow">{s.eyebrow}</span>
+      <h2 set:html={s.titleHtml} />
+      <p>{s.subtitle}</p>
     </div>
 
     <ol class="steps">
@@ -19,14 +22,14 @@ import Scene from "./Scene.astro";
             <div class="mini-bar"><i></i><i></i><i></i></div>
             <div class="mini-body">
               <FakeQr size={92} />
-              <span>Escanea con tu móvil</span>
+              <span>{s.scanWithPhone}</span>
             </div>
           </div>
         </div>
         <div class="step-text">
           <span class="num">1</span>
-          <h3>Abre PhotoBridge en el ordenador</h3>
-          <p>Descárgalo y haz doble clic. Aparece una ventana con un código QR. No hay que instalar ni configurar nada.</p>
+          <h3>{s.items[0].title}</h3>
+          <p set:html={s.items[0].textHtml} />
         </div>
       </li>
 
@@ -40,12 +43,12 @@ import Scene from "./Scene.astro";
             <FakeQr size={78} />
             <span class="scanline"></span>
           </div>
-          <div class="pill"><Icon name="sparkles" size={13} /> Abrir PhotoBridge</div>
+          <div class="pill"><Icon name="sparkles" size={13} /> {s.openPill}</div>
         </div>
         <div class="step-text">
           <span class="num">2</span>
-          <h3>Escanea el QR con la cámara</h3>
-          <p>Apunta con la cámara del móvil y toca el aviso que aparece. PhotoBridge se abre en el navegador, sin instalar ninguna app.</p>
+          <h3>{s.items[1].title}</h3>
+          <p set:html={s.items[1].textHtml} />
         </div>
       </li>
 
@@ -56,21 +59,19 @@ import Scene from "./Scene.astro";
             <div class="photo p2"><Scene variant={5} /></div>
             <div class="photo p3"><Scene variant={1} /></div>
           </div>
-          <div class="send-btn"><Icon name="arrowRight" size={14} strokeWidth={2.6} /> Enviar al ordenador</div>
+          <div class="send-btn"><Icon name="arrowRight" size={14} strokeWidth={2.6} /> {s.sendPill}</div>
         </div>
         <div class="step-text">
           <span class="num">3</span>
-          <h3>Elige tus fotos y pulsa «Enviar»</h3>
-          <p>Selecciona fotos y vídeos. En unos segundos estarán en la carpeta <strong>Imágenes › PhotoBridge</strong>.</p>
+          <h3>{s.items[2].title}</h3>
+          <p set:html={s.items[2].textHtml} />
         </div>
       </li>
     </ol>
 
     <div class="requirement" data-reveal>
       <span class="req-icon"><Icon name="wifi" size={20} /></span>
-      <p>
-        <strong>Solo una condición:</strong> el móvil y el ordenador tienen que estar conectados a la <strong>misma wifi</strong> (el ordenador también puede ir por cable al mismo router).
-      </p>
+      <p set:html={s.requirementHtml} />
     </div>
   </div>
 </section>

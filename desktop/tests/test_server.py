@@ -66,8 +66,13 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(status, 403)
         self.assertIn("Enlace no válido".encode(), body)
 
+        status, body = self.request("GET", "/?t=malo", headers={"Accept-Language": "en-US,en;q=0.9"})
+        self.assertEqual(status, 403)
+        self.assertIn(b"Invalid link", body)
+
     def test_static_files(self):
         self.assertEqual(self.request("GET", "/static/app.js")[0], 200)
+        self.assertEqual(self.request("GET", "/static/i18n.js")[0], 200)
         self.assertEqual(self.request("GET", "/static/../server.py")[0], 404)
 
     def test_info(self):

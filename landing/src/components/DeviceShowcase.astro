@@ -2,6 +2,9 @@
 // Escena del hero: el móvil enviando fotos y la carpeta del PC llenándose.
 import Icon from "./Icon.astro";
 import Scene from "./Scene.astro";
+import { t } from "../i18n";
+
+const s = t(Astro.url).showcase;
 
 const phoneThumbs = Array.from({ length: 9 }, (_, i) => i);
 const FRESH_FROM = 5; // las últimas fotos "llegan" con animación
@@ -14,7 +17,7 @@ const files = Array.from({ length: 8 }, (_, i) => ({ variant: (i * 3 + 1) % 8, n
     <div class="screen">
       <div class="titlebar">
         <i></i><i></i><i></i>
-        <span><Icon name="folder" size={12} /> Imágenes › PhotoBridge</span>
+        <span><Icon name="folder" size={12} /> {s.folder}</span>
       </div>
       <div class="files">
         {
@@ -37,8 +40,8 @@ const files = Array.from({ length: 8 }, (_, i) => ({ variant: (i * 3 + 1) % 8, n
   <div class="toast">
     <img src="/favicon.svg" alt="" />
     <div>
-      <strong>18 fotos recibidas</strong>
-      <small>Guardadas en Imágenes</small>
+      <strong>{s.received}</strong>
+      <small>{s.saved}</small>
     </div>
     <span class="toast-check"><Icon name="check" size={12} strokeWidth={3} /></span>
   </div>
@@ -47,7 +50,7 @@ const files = Array.from({ length: 8 }, (_, i) => ({ variant: (i * 3 + 1) % 8, n
   <div class="wifi-chip">
     <span class="pulse"></span>
     <Icon name="wifi" size={14} strokeWidth={2.4} />
-    Por tu wifi
+    {s.wifi}
   </div>
 
   <!-- Móvil -->
@@ -62,10 +65,10 @@ const files = Array.from({ length: 8 }, (_, i) => ({ variant: (i * 3 + 1) % 8, n
         <img src="/favicon.svg" alt="" />
         <div>
           <strong>PhotoBridge</strong>
-          <small><i class="dot"></i>Conectado a TU-PC</small>
+          <small><i class="dot"></i>{s.connected}</small>
         </div>
       </div>
-      <p class="sending">Enviando <b>18 de 24</b></p>
+      <p class="sending">{s.sending} <b>{s.sendingCount}</b></p>
       <div class="bar"><span></span></div>
       <div class="thumbs">
         {
@@ -81,7 +84,7 @@ const files = Array.from({ length: 8 }, (_, i) => ({ variant: (i * 3 + 1) % 8, n
           ))
         }
       </div>
-      <div class="note">Deja esta página abierta</div>
+      <div class="note">{s.note}</div>
     </div>
   </div>
 </div>

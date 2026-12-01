@@ -36,12 +36,13 @@
       bytes /= 1024;
       i++;
     }
-    return (i === 0 ? bytes.toFixed(0) : bytes.toFixed(1)).replace(".", ",") + " " + units[i];
+    const text = i === 0 ? bytes.toFixed(0) : bytes.toFixed(1);
+    return (PB_LANG === "es" ? text.replace(".", ",") : text) + " " + units[i];
   }
 
   function formatDuration(seconds) {
     if (!isFinite(seconds) || seconds <= 0) return "";
-    if (seconds < 60) return "menos de 1 min";
+    if (seconds < 60) return t("menos de 1 min", "under 1 min");
     const minutes = Math.round(seconds / 60);
     return minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
   }
@@ -91,10 +92,10 @@
       if (!res.ok) throw new Error(String(res.status));
       const info = await res.json();
       $("computer").textContent = info.computer;
-      $("computer").title = `Conectado a ${info.computer}`;
+      $("computer").title = t(`Conectado a ${info.computer}`, `Connected to ${info.computer}`);
       $("computer").className = "status ok";
     } catch {
-      $("computer").textContent = "Sin conexión con el ordenador";
+      $("computer").textContent = t("Sin conexión con el ordenador", "Can't reach the computer");
       $("computer").className = "status error";
     }
   }
@@ -209,14 +210,14 @@
     if (isVideo(file)) {
       const duration = document.createElement("span");
       duration.className = "duration";
-      duration.innerHTML = `${ICONS.play}<span>Vídeo</span>`;
+      duration.innerHTML = `${ICONS.play}<span>${t("Vídeo", "Video")}</span>`;
       tile.append(duration);
     }
 
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "remove";
-    remove.setAttribute("aria-label", `Quitar ${file.name}`);
+    remove.setAttribute("aria-label", t(`Quitar ${file.name}`, `Remove ${file.name}`));
     remove.innerHTML = ICONS.x;
     remove.addEventListener("click", () => removeFile(tile));
     tile.append(remove);
@@ -270,11 +271,14 @@
     const videos = selected.filter((s) => isVideo(s.file)).length;
     const photos = selected.length - videos;
     const parts = [];
-    if (photos) parts.push(plural(photos, "foto", "fotos"));
-    if (videos) parts.push(plural(videos, "vídeo", "vídeos"));
-    $("review-title").textContent = parts.join(" y ") || "Nada elegido";
-    $("review-size").textContent = `${formatSize(size)} en total · toca × para quitar`;
-    $("send-label").textContent = `Enviar ${plural(selected.length, "archivo", "archivos")}`;
+    if (photos) parts.push(plural(photos, t("foto", "photo"), t("fotos", "photos")));
+    if (videos) parts.push(plural(videos, t("vídeo", "video"), t("vídeos", "videos")));
+    $("review-title").textContent = parts.join(t(" y ", " and ")) || t("Nada elegido", "Nothing selected");
+    $("review-size").textContent = t(`${formatSize(size)} en total · toca × para quitar`, `${formatSize(size)} in total · tap × to remove`);
+    $("send-label").textContent = t(
+      `Enviar ${plural(selected.length, "archivo", "archivos")}`,
+      `Send ${plural(selected.length, "file", "files")}`
+    );
     if (document.body.dataset.step !== "review") setStep("review");
   }
 
@@ -295,7 +299,7 @@
       state.replaceChildren();
     } else {
       const icon = kind === "done" ? ICONS.check : kind === "skipped" ? ICONS.equal : ICONS.alert;
-      state.innerHTML = `<span class="mark">${icon}</span>` + (kind === "skipped" ? '<span class="tag">Ya estaba</span>' : "");
+      state.innerHTML = `<span class="mark">${icon}</span>` + (kind === "skipped" ? `<span class="tag">${t("Ya estaba", "Already there")}</span>` : "");
     }
   }
 
@@ -465,13 +469,15 @@
       const pct = Math.min(100, (bytes / total) * 100);
       $("progress-percent").textContent = Math.floor(pct);
       $("progress-bar").style.width = `${pct.toFixed(1)}%`;
-      $("progress-count").textContent = `${completed} de ${files.length}`;
+      $("progress-count").textContent = t(`${completed} de ${files.length}`, `${completed} of ${files.length}`);
       const speed = meter(bytes);
       const left = formatDuration((total - bytes) / speed);
       $("progress-speed").textContent =
-        speed > 0 ? `${formatSize(speed)}/s${left ? ` · quedan ${left}` : ""}` : "Conectando con el ordenador…";
+        speed > 0
+          ? `${formatSize(speed)}/s${left ? t(` · quedan ${left}`, ` · ${left} left`) : ""}`
+          : t("Conectando con el ordenador…", "Connecting to the computer…");
       $("progress-detail").hidden = !retryingNow;
-      $("progress-detail").textContent = "Reconectando… seguirá donde se quedó";
+      $("progress-detail").textContent = t("Reconectando… seguirá donde se quedó", "Reconnecting… it will pick up where it left off");
     };
     update();
     const ticker = setInterval(update, 1000);
@@ -524,17 +530,23 @@
     const hasErrors = failed.length > 0;
     const sent = okCount - skipped;
     $("done-icon").classList.toggle("has-errors", hasErrors);
-    $("done-title").textContent = hasErrors ? (okCount > 0 ? "Casi listo" : "No se pudo enviar") : "¡Listo!";
+    $("done-title").textContent = hasErrors
+      ? okCount > 0
+        ? t("Casi listo", "Almost done")
+        : t("No se pudo enviar", "Couldn't send")
+      : t("¡Listo!", "All done!");
 
-    let message = hasErrors ? "Algunos archivos no han llegado." : "Ya están en tu ordenador.";
-    if (fatal?.code === "no_space") message = "El ordenador se ha quedado sin espacio en el disco.";
-    else if (fatal?.code === "token") message = "El enlace ya no es válido: vuelve a escanear el QR.";
+    let message = hasErrors
+      ? t("Algunos archivos no han llegado.", "Some files didn't make it.")
+      : t("Ya están en tu ordenador.", "They're on your computer now.");
+    if (fatal?.code === "no_space") message = t("El ordenador se ha quedado sin espacio en el disco.", "The computer has run out of disk space.");
+    else if (fatal?.code === "token") message = t("El enlace ya no es válido: vuelve a escanear el QR.", "This link is no longer valid: scan the QR code again.");
     $("done-message").textContent = message;
 
     const stats = [];
-    if (sent) stats.push(["", sent, sent === 1 ? "enviado" : "enviados"]);
-    if (skipped) stats.push(["", skipped, skipped === 1 ? "ya estaba" : "ya estaban"]);
-    if (failed.length) stats.push(["bad", failed.length, failed.length === 1 ? "falló" : "fallaron"]);
+    if (sent) stats.push(["", sent, sent === 1 ? t("enviado", "sent") : t("enviados", "sent")]);
+    if (skipped) stats.push(["", skipped, skipped === 1 ? t("ya estaba", "already there") : t("ya estaban", "already there")]);
+    if (failed.length) stats.push(["bad", failed.length, t(failed.length === 1 ? "falló" : "fallaron", "failed")]);
     $("done-stats").replaceChildren(
       ...stats.map(([cls, n, label]) => {
         const el = document.createElement("span");

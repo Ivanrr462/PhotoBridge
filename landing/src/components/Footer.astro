@@ -1,28 +1,32 @@
 ---
 import { APP_VERSION, DOWNLOAD_URL, REPO_URL } from "../config";
 
+import { getLang, homePath, strings } from "../i18n";
+
 const year = new Date().getFullYear();
+const lang = getLang(Astro.url);
+const s = strings[lang];
 ---
 
 <footer class="footer">
   <div class="container footer-inner">
     <div class="about">
-      <a href="/" class="brand">
+      <a href={homePath(lang)} class="brand">
         <img src="/logo.svg" alt="" width="32" height="32" />
         <span>Photo<span class="gradient-text">Bridge</span></span>
       </a>
-      <p>Tus fotos, del móvil al ordenador, sin salir de casa.</p>
+      <p>{s.footer.tagline}</p>
     </div>
-    <nav aria-label="Pie de página">
-      <a href="#como-funciona">Cómo funciona</a>
-      <a href="#ventajas">Ventajas</a>
-      <a href="#ayuda">Ayuda</a>
-      <a href={DOWNLOAD_URL} download>Descargar</a>
+    <nav aria-label={s.footer.nav}>
+      <a href="#como-funciona">{s.nav.how}</a>
+      <a href="#ventajas">{s.nav.features}</a>
+      <a href="#ayuda">{s.nav.help}</a>
+      <a href={DOWNLOAD_URL} download>{s.nav.download}</a>
     </nav>
   </div>
   <div class="container legal">
     <span>© {year} PhotoBridge</span>
-    <a href={`${REPO_URL}/releases`}>v{APP_VERSION} · Notas de la versión</a>
+    <a href={`${REPO_URL}/releases`}>v{APP_VERSION} · {s.footer.releaseNotes}</a>
   </div>
 </footer>
 

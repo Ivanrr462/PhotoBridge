@@ -16,10 +16,16 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script is:inline>
       (function () {
+        // Idioma del móvil: español (y catalán, gallego, euskera) o inglés
+        var first = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+        if (!/^(es|ca|gl|eu)\b/i.test(first)) {
+          document.documentElement.lang = "en";
+          document.title = "Connecting to your computer · PhotoBridge";
+        }
         // Solo direcciones de una red local: así esta página no sirve para redirigir a otras webs
         var m = /^#((?:10|127)\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}):(\d{2,5})\/([A-Za-z0-9_-]{8,128})$/.exec(location.hash);
         if (!m || m[1].split(".").some(function (n) { return +n > 255; }) || +m[2] > 65535) {
-          document.documentElement.className = "invalid";
+          document.documentElement.classList.add("invalid");
           return;
         }
         var target = "http://" + m[1] + ":" + m[2] + "/?t=" + m[3];
@@ -70,6 +76,7 @@
       .invalid .loading, .invalid .spinner { display: none; }
       .invalid .error { display: block; }
       .error { display: none; }
+      html:lang(en) .es, html:lang(es) .en { display: none; }
       .slow .help { display: block; }
       a { color: #4353ff; font-weight: 600; }
       @keyframes spin { to { transform: rotate(360deg); } }
@@ -79,18 +86,25 @@
     <main>
       <img src="/logo.svg" alt="PhotoBridge" />
       <div class="loading">
-        <h1>Conectando con tu ordenador…</h1>
-        <p>Abriendo PhotoBridge por tu wifi.</p>
+        <h1><span class="es">Conectando con tu ordenador…</span><span class="en">Connecting to your computer…</span></h1>
+        <p><span class="es">Abriendo PhotoBridge por tu wifi.</span><span class="en">Opening PhotoBridge over your Wi-Fi.</span></p>
         <div class="spinner"></div>
         <p class="help">
-          ¿No se abre? Comprueba que el móvil está en <b>la misma wifi</b> que el ordenador (no con datos móviles) y que
-          PhotoBridge sigue abierto en el ordenador.
+          <span class="es">¿No se abre? Comprueba que el móvil está en <b>la misma wifi</b> que el ordenador (no con datos
+          móviles) y que PhotoBridge sigue abierto en el ordenador.</span>
+          <span class="en">Not opening? Make sure your phone is on <b>the same Wi-Fi</b> as your computer (not on mobile
+          data) and that PhotoBridge is still open on your computer.</span>
         </p>
       </div>
       <div class="error">
-        <h1>Enlace no válido</h1>
-        <p>Escanea el código QR que aparece en la ventana de PhotoBridge de tu ordenador.</p>
-        <p style="margin-top: 18px"><a href="/">Ir a PhotoBridge</a></p>
+        <h1><span class="es">Enlace no válido</span><span class="en">Invalid link</span></h1>
+        <p>
+          <span class="es">Escanea el código QR que aparece en la ventana de PhotoBridge de tu ordenador.</span>
+          <span class="en">Scan the QR code shown in the PhotoBridge window on your computer.</span>
+        </p>
+        <p style="margin-top: 18px">
+          <a class="es" href="/">Ir a PhotoBridge</a><a class="en" href="/en/">Go to PhotoBridge</a>
+        </p>
       </div>
     </main>
     <script is:inline>

@@ -24,6 +24,7 @@ from typing import Callable
 from urllib.request import Request, urlopen
 
 from . import __version__
+from .i18n import tr
 
 REPO = "Ivanrr462/PhotoBridge"
 LATEST_RELEASE_API = f"https://api.github.com/repos/{REPO}/releases/latest"
@@ -123,9 +124,16 @@ def download(release: Release, exe: Path, progress: Callable[[int, int], None] |
                 if progress:
                     progress(received, release.size)
         if received != release.size:
-            raise UpdateError(f"descarga incompleta ({received} de {release.size} bytes)")
+            raise UpdateError(
+                tr(
+                    f"descarga incompleta ({received} de {release.size} bytes)",
+                    f"incomplete download ({received} of {release.size} bytes)",
+                )
+            )
         if release.sha256 and digest.hexdigest() != release.sha256:
-            raise UpdateError("el archivo descargado no coincide con el publicado")
+            raise UpdateError(
+                tr("el archivo descargado no coincide con el publicado", "the downloaded file doesn't match the published one")
+            )
     except BaseException:
         target.unlink(missing_ok=True)
         raise

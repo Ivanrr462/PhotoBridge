@@ -20,13 +20,13 @@
       <span class="device-pill" id="device-pill" hidden><i class="dot"></i><span id="device-name"></span></span>
       <button class="btn btn-ghost" id="show-qr" type="button" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M12 3h.01"/><path d="M16 12h1"/><path d="M12 21v-1"/></svg>
-        Conectar otro móvil
+        <span data-en="Connect another phone">Conectar otro móvil</span>
       </button>
-      <button class="btn btn-ghost" id="choose-folder" type="button" title="Cambiar la carpeta donde se guardan">
+      <button class="btn btn-ghost" id="choose-folder" type="button" title="Cambiar la carpeta donde se guardan" data-en-title="Change the folder where they are saved">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
         <span id="folder-name">Carpeta</span>
       </button>
-      <button class="btn btn-primary" id="open-folder" type="button">Abrir carpeta</button>
+      <button class="btn btn-primary" id="open-folder" type="button" data-en="Open folder">Abrir carpeta</button>
     </div>
   </header>
 
@@ -34,36 +34,38 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
     <span id="update-text"></span>
     <div class="update-bar" id="update-bar" hidden><span id="update-bar-fill"></span></div>
-    <button class="btn btn-primary btn-sm" id="update-button" type="button">Actualizar</button>
+    <button class="btn btn-primary btn-sm" id="update-button" type="button" data-en="Update">Actualizar</button>
   </div>
 
   <main>
     <!-- Esperando a que se conecte un móvil -->
     <section class="view view-waiting" id="view-waiting">
       <div class="waiting-copy">
-        <span class="eyebrow"><i class="pulse-dot"></i>Listo para recibir</span>
-        <h1>Conecta tu <span class="gradient">móvil</span></h1>
-        <p class="lead">Escanea el código con la cámara del móvil y elige las fotos que quieres pasar al ordenador.</p>
+        <span class="eyebrow"><i class="pulse-dot"></i><span data-en="Ready to receive">Listo para recibir</span></span>
+        <h1 data-en="Connect your <span class=&quot;gradient&quot;>phone</span>">Conecta tu <span class="gradient">móvil</span></h1>
+        <p class="lead" data-en="Scan the code with your phone's camera and pick the photos you want to move to your computer.">Escanea el código con la cámara del móvil y elige las fotos que quieres pasar al ordenador.</p>
         <ol class="steps">
-          <li><span class="num">1</span><div><b>Abre la cámara</b> del móvil</div></li>
-          <li><span class="num">2</span><div><b>Apunta al código</b> y toca el aviso que aparece</div></li>
-          <li><span class="num">3</span><div><b>Elige tus fotos</b> y pulsa «Enviar»</div></li>
+          <li><span class="num">1</span><div data-en="<b>Open the camera</b> on your phone"><b>Abre la cámara</b> del móvil</div></li>
+          <li><span class="num">2</span><div data-en="<b>Point it at the code</b> and tap the link that pops up"><b>Apunta al código</b> y toca el aviso que aparece</div></li>
+          <li><span class="num">3</span><div data-en="<b>Pick your photos</b> and tap “Send”"><b>Elige tus fotos</b> y pulsa «Enviar»</div></li>
         </ol>
         <p class="wifi-hint">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/></svg>
-          El móvil tiene que estar en la misma wifi que este ordenador
+          <span data-en="Your phone must be on the same Wi-Fi as this computer">El móvil tiene que estar en la misma wifi que este ordenador</span>
         </p>
       </div>
       <div class="qr-card">
         <div class="qr-frame">
           <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-          <img class="qr" id="qr" alt="Código QR para conectar el móvil">
-          <div class="no-network" id="no-network" hidden>
+          <img class="qr" id="qr" alt="Código QR para conectar el móvil" data-en-label="QR code to connect your phone">
+          <div class="no-network" id="no-network" hidden data-en="
+            <b>No network connection</b>
+            Connect this computer to the Wi-Fi or to the router with a cable.">
             <b>Sin conexión a la red</b>
             Conecta este ordenador a la wifi o por cable al router.
           </div>
         </div>
-        <p class="qr-caption"><span class="spinner"></span>Esperando a que escanees el código…</p>
+        <p class="qr-caption"><span class="spinner"></span><span data-en="Waiting for you to scan the code…">Esperando a que escanees el código…</span></p>
         <p class="phone-url" id="phone-url"></p>
         <button class="link-btn" id="qr-mode" type="button" hidden></button>
       </div>
@@ -73,15 +75,15 @@
     <section class="view view-gallery" id="view-gallery">
       <div class="gallery-head">
         <div>
-          <h1>Fotos recibidas</h1>
+          <h1 data-en="Received photos">Fotos recibidas</h1>
           <p class="muted" id="summary">Elige fotos en el móvil y aparecerán aquí al instante.</p>
-          <p class="muted hint" id="gallery-hint" hidden>Haz clic en una foto para verla · pasa el ratón para seleccionarla o borrarla</p>
+          <p class="muted hint" id="gallery-hint" hidden data-en="Click a photo to view it · hover over it to select or delete it">Haz clic en una foto para verla · pasa el ratón para seleccionarla o borrarla</p>
         </div>
         <div class="head-right">
           <div class="stats" id="stats"></div>
           <button class="btn btn-ghost" id="select-toggle" type="button" hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
-            Seleccionar
+            <span data-en="Select">Seleccionar</span>
           </button>
         </div>
       </div>
@@ -103,24 +105,24 @@
           <span class="ea-dots"><i></i><i></i><i></i></span>
           <span class="ea-pc"><svg viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></span>
         </div>
-        <h2 id="empty-title">¡Móvil conectado!</h2>
-        <p>Elige las fotos en el móvil y pulsa <b>«Enviar al ordenador»</b>. Aparecerán aquí en cuanto lleguen.</p>
+        <h2 id="empty-title" data-en="Phone connected!">¡Móvil conectado!</h2>
+        <p data-en="Pick the photos on your phone and tap <b>“Send to computer”</b>. They'll show up here as soon as they arrive.">Elige las fotos en el móvil y pulsa <b>«Enviar al ordenador»</b>. Aparecerán aquí en cuanto lleguen.</p>
       </div>
     </section>
   </main>
 
   <footer class="statusbar">
-    <span class="status-left"><i class="dot" id="link-dot"></i><span id="link-text">Conectando…</span></span>
+    <span class="status-left"><i class="dot" id="link-dot"></i><span id="link-text" data-en="Connecting…">Conectando…</span></span>
     <span class="status-right" id="folder-path"></span>
   </footer>
 
   <!-- QR para conectar otro móvil -->
   <div class="modal" id="qr-modal" hidden>
     <div class="modal-card">
-      <button class="modal-close" id="qr-close" type="button" aria-label="Cerrar">×</button>
-      <h2>Conectar otro móvil</h2>
-      <p class="muted">Escanea este código con la cámara del otro móvil.</p>
-      <div class="qr-frame small"><img class="qr" id="qr-modal-img" alt="Código QR"></div>
+      <button class="modal-close" id="qr-close" type="button" aria-label="Cerrar" data-en-label="Close">×</button>
+      <h2 data-en="Connect another phone">Conectar otro móvil</h2>
+      <p class="muted" data-en="Scan this code with the other phone's camera.">Escanea este código con la cámara del otro móvil.</p>
+      <div class="qr-frame small"><img class="qr" id="qr-modal-img" alt="Código QR" data-en-label="QR code"></div>
     </div>
   </div>
 
@@ -128,11 +130,11 @@
   <div class="modal" id="update-modal" hidden>
     <div class="modal-card">
       <div class="modal-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></div>
-      <h2>Hay una versión nueva</h2>
+      <h2 data-en="A new version is available">Hay una versión nueva</h2>
       <p class="muted" id="update-modal-text"></p>
       <div class="modal-actions">
-        <button class="btn btn-ghost" id="update-later" type="button">Más tarde</button>
-        <button class="btn btn-primary" id="update-now" type="button">Actualizar ahora</button>
+        <button class="btn btn-ghost" id="update-later" type="button" data-en="Later">Más tarde</button>
+        <button class="btn btn-primary" id="update-now" type="button" data-en="Update now">Actualizar ahora</button>
       </div>
     </div>
   </div>
@@ -143,9 +145,9 @@
     <button class="btn btn-ghost btn-sm" id="select-all" type="button">Seleccionar todo</button>
     <button class="btn btn-danger btn-sm" id="delete-selected" type="button">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
-      Borrar
+      <span data-en="Delete">Borrar</span>
     </button>
-    <button class="btn btn-ghost btn-sm" id="select-cancel" type="button">Cancelar</button>
+    <button class="btn btn-ghost btn-sm" id="select-cancel" type="button" data-en="Cancel">Cancelar</button>
   </div>
 
   <!-- Visor de fotos y vídeos -->
@@ -156,26 +158,26 @@
         <span id="viewer-meta"></span>
       </div>
       <div class="viewer-actions">
-        <button class="icon-btn" id="viewer-reveal" type="button" title="Mostrar en la carpeta">
+        <button class="icon-btn" id="viewer-reveal" type="button" title="Mostrar en la carpeta" data-en-title="Show in folder">
           <svg viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
         </button>
-        <button class="icon-btn" id="viewer-external" type="button" title="Abrir con otra aplicación">
+        <button class="icon-btn" id="viewer-external" type="button" title="Abrir con otra aplicación" data-en-title="Open with another app">
           <svg viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
         </button>
-        <button class="icon-btn danger" id="viewer-delete" type="button" title="Borrar (Supr)">
+        <button class="icon-btn danger" id="viewer-delete" type="button" title="Borrar (Supr)" data-en-title="Delete (Del)">
           <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
         </button>
         <span class="viewer-sep"></span>
-        <button class="icon-btn" id="viewer-close" type="button" title="Cerrar (Esc)">
+        <button class="icon-btn" id="viewer-close" type="button" title="Cerrar (Esc)" data-en-title="Close (Esc)">
           <svg viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
     </div>
     <div class="viewer-stage" id="viewer-stage"></div>
-    <button class="viewer-nav prev" id="viewer-prev" type="button" title="Anterior (←)">
+    <button class="viewer-nav prev" id="viewer-prev" type="button" title="Anterior (←)" data-en-title="Previous (←)">
       <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
     </button>
-    <button class="viewer-nav next" id="viewer-next" type="button" title="Siguiente (→)">
+    <button class="viewer-nav next" id="viewer-next" type="button" title="Siguiente (→)" data-en-title="Next (→)">
       <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
     </button>
     <div class="viewer-strip" id="viewer-strip"></div>
@@ -186,20 +188,21 @@
     <div class="modal-card">
       <div class="modal-icon danger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></div>
       <h2 id="confirm-title"></h2>
-      <p class="muted">Se moverán a la <b>Papelera de reciclaje</b> de Windows. Si te equivocas, puedes recuperarlos desde allí.</p>
+      <p class="muted" data-en="They'll be moved to the Windows <b>Recycle Bin</b>. If you make a mistake, you can restore them from there.">Se moverán a la <b>Papelera de reciclaje</b> de Windows. Si te equivocas, puedes recuperarlos desde allí.</p>
       <div class="modal-actions">
-        <button class="btn btn-ghost" id="confirm-cancel" type="button">Cancelar</button>
-        <button class="btn btn-danger" id="confirm-ok" type="button">Mover a la Papelera</button>
+        <button class="btn btn-ghost" id="confirm-cancel" type="button" data-en="Cancel">Cancelar</button>
+        <button class="btn btn-danger" id="confirm-ok" type="button" data-en="Move to Recycle Bin">Mover a la Papelera</button>
       </div>
     </div>
   </div>
 
   <div class="closing" id="closing" hidden>
-    <div><span class="spinner big"></span><h2>Actualizando PhotoBridge…</h2><p>Se abrirá la nueva versión en un momento.</p></div>
+    <div><span class="spinner big"></span><h2 data-en="Updating PhotoBridge…">Actualizando PhotoBridge…</h2><p data-en="The new version will open in a moment.">Se abrirá la nueva versión en un momento.</p></div>
   </div>
 
   <div class="toasts" id="toasts"></div>
 
+  <script src="/static/i18n.js"></script>
   <script src="/static/desktop.js"></script>
 </body>
 </html>
