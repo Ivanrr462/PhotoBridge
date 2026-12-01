@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from .config import Config, config_dir
+from .config import Config, config_dir, phone_links
 from .network import get_lan_ip
 from .server import PhotoBridgeServer
 from .storage import Storage
@@ -27,9 +27,11 @@ def run_console(config: Config, server: PhotoBridgeServer, storage: Storage) -> 
 
     server.on_event = on_event
     ip = get_lan_ip() or "127.0.0.1"
-    url = f"http://{ip}:{server.port}/?t={config.token}"
+    url, direct = phone_links(ip, server.port, config.token, config.qr_via_web)
     print("PhotoBridge escuchando en la red local")
     print(f"  Abre en el móvil: {url}")
+    if url != direct:
+        print(f"  Enlace directo:   {direct}")
     print(f"  Carpeta destino:  {storage.dest_dir}\n")
     print_qr(url)
     try:

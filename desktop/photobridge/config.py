@@ -11,6 +11,15 @@ from pathlib import Path
 
 APP_NAME = "PhotoBridge"
 DEFAULT_PORT = 8765
+# El QR lleva a esta página, que redirige al ordenador. La dirección y la clave van tras el "#",
+# que el navegador nunca envía al servidor: solo las lee el móvil.
+WEB_LINK = "https://www.photobridge.es/c"
+
+
+def phone_links(ip: str, port: int, token: str, via_web: bool = True) -> tuple[str, str]:
+    """(enlace para el QR, enlace directo al ordenador)."""
+    direct = f"http://{ip}:{port}/?t={token}"
+    return (f"{WEB_LINK}#{ip}:{port}/{token}" if via_web else direct), direct
 
 
 def config_dir() -> Path:
@@ -67,6 +76,7 @@ class Config:
     port: int
     dest_dir: str
     check_updates: bool = True
+    qr_via_web: bool = True  # False: el QR lleva directamente a http://192.168.x.x
 
     @classmethod
     def load(cls) -> "Config":
@@ -81,6 +91,7 @@ class Config:
             port=int(data.get("port") or DEFAULT_PORT),
             dest_dir=data.get("dest_dir") or str(default_destination()),
             check_updates=bool(data.get("check_updates", True)),
+            qr_via_web=bool(data.get("qr_via_web", True)),
         )
         if config.as_dict() != data:
             config.save()

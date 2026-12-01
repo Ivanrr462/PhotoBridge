@@ -7,7 +7,9 @@ import unittest
 import zlib
 from pathlib import Path
 
-from photobridge.config import Config
+from unittest import mock
+
+from photobridge.config import Config, phone_links
 from photobridge.desktop_ui import STALLED_SECONDS, DesktopController, device_label, qr_svg
 from photobridge.server import PhotoBridgeServer
 from photobridge.storage import Storage
@@ -22,6 +24,12 @@ class HelpersTest(unittest.TestCase):
         self.assertEqual(device_label("Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X)"), "iPad")
         self.assertEqual(device_label("Mozilla/5.0 (Linux; Android 14; K) Chrome/120 Mobile"), "Android")
         self.assertEqual(device_label(""), "Móvil")
+
+    def test_phone_links(self):
+        qr, direct = phone_links("192.168.1.20", 8765, "abc_DEF-123")
+        self.assertEqual(qr, "https://www.photobridge.es/c#192.168.1.20:8765/abc_DEF-123")
+        self.assertEqual(direct, "http://192.168.1.20:8765/?t=abc_DEF-123")
+        self.assertEqual(phone_links("10.0.0.5", 9000, "tok", via_web=False), ("http://10.0.0.5:9000/?t=tok",) * 2)
 
     def test_qr_svg(self):
         svg = qr_svg("http://192.168.1.2:8765/?t=abc")
@@ -219,6 +227,26 @@ class DesktopRoutesTest(unittest.TestCase):
         self.assertEqual(status, 500)
         self.assertEqual(json.loads(body)["removed"], [])
         self.assertEqual(len(self.desktop.snapshot()["items"]), 1)
+
+    def test_qr_goes_through_the_website_with_direct_fallback(self):
+        with mock.patch("photobridge.desktop_ui.get_lan_ip", return_value="192.168.1.20"):
+            self.assertTrue(self.desktop.refresh_links())
+            self.assertFalse(self.desktop.refresh_links())  # sin cambios de red, no se repite el aviso
+        snap = self.desktop.snapshot()
+        self.assertEqual(snap["qrUrl"], f"https://www.photobridge.es/c#192.168.1.20:{self.port}/{TOKEN}")
+        self.assertEqual(snap["phoneUrl"], f"http://192.168.1.20:{self.port}/?t={TOKEN}")
+
+        web_svg = self.get(self.k("/desktop/qr.svg"))[1]
+        direct_svg = self.get(self.k("/desktop/qr.svg?mode=direct"))[1]
+        self.assertTrue(web_svg.startswith(b"<svg") and direct_svg.startswith(b"<svg"))
+        self.assertNotEqual(web_svg, direct_svg)
+
+    def test_qr_can_be_direct_only(self):
+        self.desktop.config.qr_via_web = False
+        with mock.patch("photobridge.desktop_ui.get_lan_ip", return_value="10.0.0.7"):
+            self.desktop.refresh_links()
+        snap = self.desktop.snapshot()
+        self.assertEqual(snap["qrUrl"], snap["phoneUrl"])
 
     def test_reveal_and_preview_unknown_items(self):
         self.assertEqual(self.post(self.k("/desktop/action"), {"action": "reveal", "id": 7})[0], 404)

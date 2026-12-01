@@ -13,7 +13,7 @@ from pathlib import Path
 from tkinter import filedialog, messagebox
 
 from . import __version__, updater
-from .config import Config
+from .config import Config, phone_links
 from .network import get_lan_ip
 from .qr import qr_matrix
 from .server import PhotoBridgeServer
@@ -245,13 +245,14 @@ class App:
 
     def refresh_qr(self) -> None:
         ip = get_lan_ip()
-        url = f"http://{ip}:{self.server.port}/?t={self.config.token}" if ip else None
+        url = phone_links(ip, self.server.port, self.config.token, self.config.qr_via_web)[0] if ip else None
         if url == self.current_url and self.canvas.find_all():
             return
         self.current_url = url
         if url:
             self._draw_qr(url)
-            self.url_label.config(text=f"http://{ip}:{self.server.port}")
+            where = "Se abre en photobridge.es · " if self.config.qr_via_web else ""
+            self.url_label.config(text=f"{where}{ip}:{self.server.port}")
             self.retry_button.pack_forget()
         else:
             self._draw_no_network()

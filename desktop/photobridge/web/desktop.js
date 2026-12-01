@@ -108,12 +108,26 @@
     }
   }
 
+  // El QR normal lleva a photobridge.es (que redirige a este ordenador). Si un móvil no tiene
+  // internet, se puede cambiar al código directo http://192.168.x.x de siempre.
+  let directQr = false;
+
   function renderQr() {
-    const url = state.phoneUrl;
-    $("no-network").hidden = Boolean(url);
-    $("phone-url").textContent = url ? url.replace(/\?t=.*$/, "") : "";
-    if (url) {
-      const src = withKey(`/desktop/qr.svg?v=${encodeURIComponent(url)}`);
+    const direct = state.phoneUrl;
+    const viaWeb = Boolean(state.qrUrl && state.qrUrl !== direct);
+    const useDirect = directQr || !viaWeb;
+    const host = direct ? direct.replace(/^http:\/\//, "").replace(/\/\?t=.*$/, "") : "";
+    $("no-network").hidden = Boolean(direct);
+    $("phone-url").textContent = !direct
+      ? ""
+      : useDirect
+        ? `Código directo · ${host}`
+        : `Se abre en photobridge.es y conecta con este ordenador (${host})`;
+    $("qr-mode").hidden = !direct || !viaWeb;
+    $("qr-mode").textContent = useDirect ? "Volver al código de photobridge.es" : "¿No se abre en el móvil? Usar código directo";
+    if (direct) {
+      const target = useDirect ? direct : state.qrUrl;
+      const src = withKey(`/desktop/qr.svg?v=${encodeURIComponent(target)}${useDirect ? "&mode=direct" : ""}`);
       $("qr").src = src;
       $("qr-modal-img").src = src;
     } else {
@@ -574,7 +588,9 @@
   });
 
   events.addEventListener("qr", (e) => {
-    state.phoneUrl = JSON.parse(e.data).phoneUrl;
+    const data = JSON.parse(e.data);
+    state.phoneUrl = data.phoneUrl;
+    state.qrUrl = data.qrUrl;
     renderQr();
   });
 
@@ -619,6 +635,10 @@
 
   // ---- botones y teclado ------------------------------------------------------------
 
+  $("qr-mode").addEventListener("click", () => {
+    directQr = !directQr;
+    renderQr();
+  });
   $("open-folder").addEventListener("click", () => action("open_folder"));
   $("choose-folder").addEventListener("click", () => action("choose_folder"));
   $("show-qr").addEventListener("click", () => ($("qr-modal").hidden = false));

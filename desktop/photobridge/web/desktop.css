@@ -199,7 +199,13 @@ body.is-waiting .view-gallery { opacity: 0; pointer-events: none; transform: sca
 .no-network { position: absolute; inset: 0; display: grid; place-content: center; gap: 6px; padding: 30px; text-align: center; color: #5b6178; background: #fff; border-radius: 22px; }
 .no-network b { color: #0f1222; font-size: 16px; }
 .qr-caption { display: flex; align-items: center; gap: 10px; margin-top: 20px; font-weight: 600; }
-.phone-url { margin-top: 4px; color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
+.phone-url { margin-top: 4px; max-width: 320px; color: var(--faint); font-size: 12px; text-align: center; font-variant-numeric: tabular-nums; }
+.link-btn {
+  margin-top: 8px; padding: 4px 8px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--brand-1);
+  font: 600 12.5px/1.3 var(--font); cursor: pointer;
+}
+.link-btn:hover { background: color-mix(in srgb, var(--brand-1) 10%, transparent); }
 
 /* Galería */
 .gallery-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin: 6px 0 18px; }

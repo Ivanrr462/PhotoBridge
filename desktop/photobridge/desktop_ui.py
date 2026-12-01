@@ -23,10 +23,10 @@ import threading
 import time
 import webbrowser
 from pathlib import Path
-from urllib.parse import SplitResult
+from urllib.parse import SplitResult, parse_qs
 
 from . import __version__, updater
-from .config import Config
+from .config import Config, phone_links
 from .network import get_lan_ip
 from .qr import qr_matrix
 from .server import WEB_DIR, PhotoBridgeServer
@@ -86,7 +86,8 @@ class DesktopController:
         self._thumbs: dict[int, bytes | None] = {}
         self._devices: dict[str, str] = {}
         self._active: dict[str, dict] = {}
-        self._phone_url: str | None = None
+        self._phone_url: str | None = None  # enlace directo http://192.168.x.x
+        self._qr_url: str | None = None  # enlace del QR (por photobridge.es si qr_via_web)
         self._release: updater.Release | None = None
         self._update_busy = False
 
@@ -107,6 +108,7 @@ class DesktopController:
                 "active": [{k: v for k, v in a.items() if k != "seen"} for a in self._active.values()],
                 "folder": str(self.storage.dest_dir),
                 "phoneUrl": self._phone_url,
+                "qrUrl": self._qr_url,
                 "update": self._update_payload(),
             }
 
@@ -199,15 +201,22 @@ class DesktopController:
 
     # -- trabajo en segundo plano ------------------------------------------------------
 
+    def refresh_links(self) -> bool:
+        """Recalcula los enlaces del QR (cambian si cambia la wifi o la IP). True si han cambiado."""
+        ip = get_lan_ip()
+        qr_url, direct = (
+            phone_links(ip, self.server.port, self.config.token, self.config.qr_via_web) if ip else (None, None)
+        )
+        with self._lock:
+            changed = direct != self._phone_url or qr_url != self._qr_url
+            self._phone_url, self._qr_url = direct, qr_url
+        if changed:
+            self.publish("qr", {"phoneUrl": direct, "qrUrl": qr_url})
+        return changed
+
     def watch_network(self) -> None:
         while True:
-            ip = get_lan_ip()
-            url = f"http://{ip}:{self.server.port}/?t={self.config.token}" if ip else None
-            with self._lock:
-                changed = url != self._phone_url
-                self._phone_url = url
-            if changed:
-                self.publish("qr", {"phoneUrl": url})
+            self.refresh_links()
             self.prune_stalled()
             time.sleep(5)
 
@@ -315,8 +324,9 @@ class DesktopController:
         elif method == "GET" and path == "/desktop/events":
             self._serve_events(handler)
         elif method == "GET" and path == "/desktop/qr.svg":
+            direct = parse_qs(url.query).get("mode", [""])[0] == "direct"
             with self._lock:
-                url_text = self._phone_url
+                url_text = self._phone_url if direct else self._qr_url
             if url_text:
                 handler._send(200, qr_svg(url_text), "image/svg+xml")
             else:
