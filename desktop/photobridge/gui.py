@@ -21,17 +21,17 @@ from .server import PhotoBridgeServer
 from .storage import Storage
 from .thumbs import init_thread, windows_thumbnail
 
-BG = "#f5f6fd"
+BG = "#f8f7f5"
 CARD = "#ffffff"
-SOFT = "#eef0fa"
-BORDER = "#e4e6f2"
-TEXT = "#0f1222"
-MUTED = "#5b6178"
-ACCENT = "#4353ff"
-ACCENT_HOVER = "#3442f0"
-ACCENT_SOFT = "#e8ebff"
-OK = "#12b76a"
-ERROR = "#f04438"
+SOFT = "#f1efec"
+BORDER = "#e6e2dc"
+TEXT = "#1c1a17"
+MUTED = "#5c5750"
+ACCENT = "#3d4ee8"
+ACCENT_HOVER = "#3442d4"
+ACCENT_SOFT = "#eceefd"
+OK = "#16a34a"
+ERROR = "#dc2626"
 FONT = "Segoe UI" if sys.platform == "win32" else "Helvetica"
 QR_SIZE = 260
 IP_CHECK_MS = 5000
@@ -152,7 +152,7 @@ class App:
         outer.pack()
 
         # Aviso de actualización (oculto hasta que haga falta)
-        self.banner = tk.Frame(outer, bg=ACCENT_SOFT, padx=14, pady=10, highlightthickness=1, highlightbackground="#c9cffd")
+        self.banner = tk.Frame(outer, bg=ACCENT_SOFT, padx=14, pady=10, highlightthickness=1, highlightbackground=BORDER)
         self.banner_label = self._label(self.banner, "", size=10, color=TEXT, bold=True)
         self.banner_label.pack(side="left")
         self.banner_button = self._button(self.banner, tr("Actualizar", "Update"), self.start_update, primary=True)
@@ -168,7 +168,7 @@ class App:
         except tk.TclError:
             pass
         self._label(header, "Photo", size=22, bold=True, padx=0, bd=0).pack(side="left")
-        self._label(header, "Bridge", size=22, bold=True, color=ACCENT, padx=0, bd=0).pack(side="left")
+        self._label(header, "Bridge", size=22, bold=True, padx=0, bd=0).pack(side="left")
         self._label(header, f"  v{__version__}", size=9, color=MUTED).pack(side="left", anchor="s", pady=(0, 6))
 
         # Columna izquierda: QR

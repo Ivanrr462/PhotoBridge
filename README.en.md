@@ -62,7 +62,7 @@ Moving photos from a phone to a computer is still a hassle for a lot of people: 
     <td align="center" valign="top" width="25%"><img src="docs/screenshots/mobile-pick.png" alt="Pick photos"><br><sub><b>1.</b> Pick photos</sub></td>
     <td align="center" valign="top" width="25%"><img src="docs/screenshots/mobile-review.png" alt="Review the selection"><br><sub><b>2.</b> Review</sub></td>
     <td align="center" valign="top" width="25%"><img src="docs/screenshots/mobile-sending.png" alt="Sending"><br><sub><b>3.</b> Sending</sub></td>
-    <td align="center" valign="top" width="25%"><img src="docs/screenshots/mobile-done.png" alt="Done"><br><sub><b>4.</b> All done!</sub></td>
+    <td align="center" valign="top" width="25%"><img src="docs/screenshots/mobile-done.png" alt="Done"><br><sub><b>4.</b> All done</sub></td>
   </tr>
 </table>
 

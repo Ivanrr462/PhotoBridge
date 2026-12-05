@@ -50,7 +50,7 @@ const s = t(Astro.url).faq;
     top: 104px;
   }
   .faq-head h2 {
-    font-size: clamp(2rem, 4.4vw, 3rem);
+    font-size: clamp(2rem, 4vw, 2.75rem);
   }
   .faq-head p {
     margin-top: 16px;
@@ -60,93 +60,70 @@ const s = t(Astro.url).faq;
   .faq {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
   }
   details {
     position: relative;
     border-radius: var(--radius);
     background: var(--surface);
     border: 1px solid var(--border);
-    box-shadow: var(--shadow-sm);
-    transition:
-      border-color 0.35s ease,
-      box-shadow 0.35s ease,
-      transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: border-color 160ms var(--ease);
   }
-  details:hover {
-    border-color: rgb(67 83 255 / 0.22);
-  }
+  details:hover,
   details.is-open,
   :global(html:not(.js)) details[open] {
-    border-color: rgb(67 83 255 / 0.32);
-    box-shadow: var(--shadow-md);
+    border-color: var(--border-strong);
   }
   summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 20px 22px;
+    padding: 20px 24px;
     cursor: pointer;
     list-style: none;
-    font: 650 1.05rem/1.35 var(--font-display);
-    letter-spacing: -0.01em;
+    font: 500 1.0625rem/1.4 var(--font-display);
     border-radius: var(--radius);
     user-select: none;
   }
   summary::-webkit-details-marker {
     display: none;
   }
-  .question {
-    transition: color 0.3s ease;
-  }
-  details.is-open .question,
-  :global(html:not(.js)) details[open] .question {
-    color: var(--brand-1);
-  }
-  @media (prefers-color-scheme: dark) {
-    details.is-open .question {
-      color: #9aa5ff;
-    }
-  }
   .toggle {
     flex: none;
     display: grid;
     place-items: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: var(--bg-soft);
-    color: var(--brand-1);
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    color: var(--faint);
     transition:
-      transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1),
-      background-color 0.3s ease,
-      color 0.3s ease,
-      box-shadow 0.3s ease;
+      transform 220ms var(--ease),
+      background-color 160ms var(--ease),
+      color 160ms var(--ease);
   }
   summary:hover .toggle {
-    background: rgb(67 83 255 / 0.12);
+    background: var(--bg-soft);
+    color: var(--text);
   }
   details.is-open .toggle,
   :global(html:not(.js)) details[open] .toggle {
-    transform: rotate(135deg);
-    background: var(--grad);
-    color: #fff;
-    box-shadow: var(--glow);
+    transform: rotate(45deg);
+    color: var(--text);
   }
   .answer {
     overflow: hidden;
     color: var(--muted);
   }
   .answer-inner {
-    padding: 0 22px 22px;
+    padding: 0 24px 24px;
     transition:
-      opacity 0.35s ease,
-      transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+      opacity 220ms var(--ease),
+      transform 300ms var(--ease);
   }
   :global(.js) details:not(.is-open) .answer-inner {
     opacity: 0;
-    transform: translateY(-8px);
+    transform: translateY(-4px);
   }
   .answer :global(ul) {
     margin: 10px 0 0;
@@ -154,6 +131,10 @@ const s = t(Astro.url).faq;
   }
   .answer :global(li) {
     margin-bottom: 8px;
+  }
+  .answer :global(em) {
+    font-style: normal;
+    color: var(--text);
   }
   .answer :global(strong) {
     color: var(--text);
@@ -175,7 +156,7 @@ const s = t(Astro.url).faq;
   // Abre y cierra las respuestas con una animación suave de altura (el <details> nativo no se anima).
   // Solo hay una abierta a la vez. Sin JavaScript, o con "reducir movimiento", funciona igual pero sin animar.
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const EASE = "cubic-bezier(0.2, 0.8, 0.2, 1)";
+  const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
   const items = [...document.querySelectorAll<HTMLDetailsElement>(".faq details")];
   const running = new WeakMap<HTMLDetailsElement, Animation>();
 

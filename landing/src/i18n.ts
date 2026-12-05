@@ -24,7 +24,7 @@ const es = {
   },
   hero: {
     eyebrow: "100 % local · tus fotos no salen de casa",
-    titleHtml: 'Tus fotos, del móvil <span class="gradient-text">al ordenador</span> en segundos',
+    titleHtml: 'Tus fotos, del móvil al ordenador en segundos',
     lead: "Escanea un código QR, elige las fotos y listo. Sin cables, sin cuentas y sin subir nada a internet: todo viaja por la wifi de tu casa.",
     download: "Descargar para Windows",
     how: "Cómo funciona",
@@ -43,7 +43,7 @@ const es = {
   },
   steps: {
     eyebrow: "Cómo funciona",
-    titleHtml: 'Tres pasos. <span class="gradient-text">Cero complicaciones.</span>',
+    titleHtml: 'Tres pasos, sin complicaciones',
     subtitle: "Si sabes hacer una foto con el móvil, sabes usar PhotoBridge.",
     scanWithPhone: "Escanea con tu móvil",
     openPill: "Abrir PhotoBridge",
@@ -69,7 +69,7 @@ const es = {
   },
   features: {
     eyebrow: "Ventajas",
-    titleHtml: 'Pensado para que <span class="gradient-text">cualquiera</span> pueda usarlo',
+    titleHtml: 'Pensado para que cualquiera pueda usarlo',
     subtitle: "Sin menús raros ni ajustes complicados: solo pasar tus fotos, rápido y en privado.",
     privacyTitle: "Tus fotos no salen de casa",
     privacyText:
@@ -88,7 +88,7 @@ const es = {
   },
   compare: {
     eyebrow: "Antes y después",
-    titleHtml: 'Olvídate de los <span class="gradient-text">apaños de siempre</span>',
+    titleHtml: 'Olvídate de los apaños de siempre',
     beforeTitle: "Hasta ahora",
     before: [
       "Buscar el cable y el adaptador, y esperar a que el ordenador reconozca el móvil",
@@ -220,7 +220,7 @@ const en: Strings = {
   },
   hero: {
     eyebrow: "100% local · your photos never leave home",
-    titleHtml: 'Your photos, from phone <span class="gradient-text">to computer</span> in seconds',
+    titleHtml: 'Your photos, from phone to computer in seconds',
     lead: "Scan a QR code, pick your photos and you're done. No cables, no accounts and nothing uploaded to the internet: everything travels over your home Wi-Fi.",
     download: "Download for Windows",
     how: "How it works",
@@ -239,7 +239,7 @@ const en: Strings = {
   },
   steps: {
     eyebrow: "How it works",
-    titleHtml: 'Three steps. <span class="gradient-text">Zero hassle.</span>',
+    titleHtml: 'Three steps, no hassle',
     subtitle: "If you can take a photo with your phone, you can use PhotoBridge.",
     scanWithPhone: "Scan with your phone",
     openPill: "Open PhotoBridge",
@@ -264,7 +264,7 @@ const en: Strings = {
   },
   features: {
     eyebrow: "Features",
-    titleHtml: 'Designed so <span class="gradient-text">anyone</span> can use it',
+    titleHtml: 'Designed so anyone can use it',
     subtitle: "No confusing menus or settings: just move your photos, quickly and privately.",
     privacyTitle: "Your photos never leave home",
     privacyText:
@@ -284,7 +284,7 @@ const en: Strings = {
   },
   compare: {
     eyebrow: "Before and after",
-    titleHtml: 'Forget the <span class="gradient-text">usual workarounds</span>',
+    titleHtml: 'Forget the usual workarounds',
     beforeTitle: "Until now",
     before: [
       "Hunting for the cable and adapter, then waiting for the computer to recognize the phone",

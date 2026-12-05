@@ -71,7 +71,7 @@ const s = t(Astro.url).compare;
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 1.3rem;
+    font-size: 1.25rem;
     margin-bottom: 20px;
   }
   .col ul {
@@ -105,29 +105,20 @@ const s = t(Astro.url).compare;
     color: var(--muted);
   }
   .mark-x {
-    background: rgb(240 68 56 / 0.12);
-    color: #f04438;
+    background: var(--border);
+    color: var(--faint);
   }
   .col-after {
     position: relative;
     background: var(--surface);
-    box-shadow: var(--shadow-lg);
-    font-weight: 500;
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-md);
   }
-  .col-after::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    padding: 2px;
-    border-radius: inherit;
-    background: var(--grad);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    pointer-events: none;
+  .col-after h3 img {
+    border-radius: 6px;
   }
   .mark-ok {
-    background: var(--grad);
+    background: var(--accent);
     color: #fff;
   }
 

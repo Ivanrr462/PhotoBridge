@@ -31,12 +31,12 @@ const finders = [
 
 <svg class={className} width={size} height={size} viewBox={`-1 -1 ${N + 2} ${N + 2}`} aria-hidden="true">
   <rect x="-1" y="-1" width={N + 2} height={N + 2} rx="2" fill="#fff"></rect>
-  {cells.map((c) => <rect x={c.x} y={c.y} width="1" height="1" rx="0.25" fill="#0f1222" />)}
+  {cells.map((c) => <rect x={c.x} y={c.y} width="1" height="1" rx="0.2" fill="#1f1b16" />)}
   {
     finders.map(([x, y]) => (
       <g>
-        <rect x={x + 0.5} y={y + 0.5} width="6" height="6" rx="1.6" fill="none" stroke="#0f1222" stroke-width="1" />
-        <rect x={x + 2} y={y + 2} width="3" height="3" rx="0.8" fill="#4353ff" />
+        <rect x={x + 0.5} y={y + 0.5} width="6" height="6" rx="1.6" fill="none" stroke="#1f1b16" stroke-width="1" />
+        <rect x={x + 2} y={y + 2} width="3" height="3" rx="0.8" fill="#1f1b16" />
       </g>
     ))
   }

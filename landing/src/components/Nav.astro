@@ -12,7 +12,7 @@ const other = lang === "es" ? "en" : "es";
   <div class="container nav-inner">
     <a href={homePath(lang)} class="brand" aria-label={s.home}>
       <img src="/logo.svg" alt="" width="36" height="36" />
-      <span>Photo<span class="gradient-text">Bridge</span></span>
+      <span>PhotoBridge</span>
     </a>
     <nav class="links" aria-label={s.sections}>
       <a href="#como-funciona">{s.how}</a>
@@ -78,27 +78,26 @@ const other = lang === "es" ? "en" : "es";
     transition: background-color 0.25s ease, border-color 0.25s ease;
   }
   .nav.scrolled {
-    background: color-mix(in srgb, var(--bg) 78%, transparent);
-    backdrop-filter: saturate(1.6) blur(16px);
-    -webkit-backdrop-filter: saturate(1.6) blur(16px);
+    background: var(--bg);
     border-bottom-color: var(--border);
   }
   .nav-inner {
     display: flex;
     align-items: center;
     gap: 24px;
-    height: 72px;
+    height: 64px;
   }
   .brand {
     display: flex;
     align-items: center;
     gap: 10px;
-    font: 750 1.2rem/1 var(--font-display);
-    letter-spacing: -0.02em;
+    font: 600 18px/1 var(--font-display);
     text-decoration: none;
   }
   .brand img {
-    border-radius: 10px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
   }
   .links {
     display: flex;
@@ -106,13 +105,13 @@ const other = lang === "es" ? "en" : "es";
     margin-left: auto;
   }
   .links a {
-    padding: 8px 14px;
-    border-radius: 999px;
+    padding: 8px 12px;
+    border-radius: 8px;
     color: var(--muted);
     font-weight: 500;
     font-size: 15px;
     text-decoration: none;
-    transition: color 0.2s ease, background-color 0.2s ease;
+    transition: color 160ms var(--ease), background-color 160ms var(--ease);
   }
   .links a:hover {
     color: var(--text);
@@ -121,18 +120,18 @@ const other = lang === "es" ? "en" : "es";
 
   .lang {
     display: flex;
-    padding: 3px;
+    padding: 2px;
     border: 1px solid var(--border);
-    border-radius: 999px;
+    border-radius: 8px;
   }
   .lang a {
-    padding: 4px 10px;
-    border-radius: 999px;
-    color: var(--muted);
+    padding: 4px 8px;
+    border-radius: 6px;
+    color: var(--faint);
     font-size: 13px;
-    font-weight: 650;
+    font-weight: 500;
     text-decoration: none;
-    transition: color 0.2s ease, background-color 0.2s ease;
+    transition: color 160ms var(--ease), background-color 160ms var(--ease);
   }
   .lang a:hover {
     color: var(--text);
@@ -160,7 +159,8 @@ const other = lang === "es" ? "en" : "es";
     color: var(--muted);
   }
   .lang-hint a {
-    font-weight: 650;
+    color: var(--accent-ink);
+    font-weight: 500;
   }
   .lang-hint button {
     border: 0;

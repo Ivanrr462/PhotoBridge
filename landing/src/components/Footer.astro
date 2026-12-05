@@ -13,7 +13,7 @@ const s = strings[lang];
     <div class="about">
       <a href={homePath(lang)} class="brand">
         <img src="/logo.svg" alt="" width="32" height="32" />
-        <span>Photo<span class="gradient-text">Bridge</span></span>
+        <span>PhotoBridge</span>
       </a>
       <p>{s.footer.tagline}</p>
     </div>
@@ -41,12 +41,14 @@ const s = strings[lang];
     justify-content: space-between;
     gap: 32px;
   }
+  .brand img {
+    border-radius: 8px;
+  }
   .brand {
     display: flex;
     align-items: center;
     gap: 10px;
-    font: 750 1.1rem/1 var(--font-display);
-    letter-spacing: -0.02em;
+    font: 600 17px/1 var(--font-display);
     text-decoration: none;
   }
   .about p {

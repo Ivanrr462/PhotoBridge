@@ -534,7 +534,7 @@
       ? okCount > 0
         ? t("Casi listo", "Almost done")
         : t("No se pudo enviar", "Couldn't send")
-      : t("¡Listo!", "All done!");
+      : t("Listo", "All done");
 
     let message = hasErrors
       ? t("Algunos archivos no han llegado.", "Some files didn't make it.")
@@ -560,31 +560,10 @@
 
     $("retry-button").hidden = !hasErrors || fatal?.code === "token";
     retryList = failed;
-    if (!hasErrors) {
-      celebrate();
-      navigator.vibrate?.([30, 40, 30]);
-    }
+    if (!hasErrors) navigator.vibrate?.([30, 40, 30]);
   }
 
   let retryList = [];
-
-  function celebrate() {
-    const colors = ["#4353ff", "#19c3fb", "#12b76a", "#ffb38a", "#c2b5ff", "#ff7eb3", "#ffd27a"];
-    const box = $("confetti");
-    box.replaceChildren(
-      ...Array.from({ length: 60 }, () => {
-        const piece = document.createElement("i");
-        piece.style.left = `${Math.random() * 100}%`;
-        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
-        piece.style.setProperty("--x", `${(Math.random() - 0.5) * 160}px`);
-        piece.style.setProperty("--r", `${360 + Math.random() * 720}deg`);
-        piece.style.setProperty("--t", `${2 + Math.random() * 1.6}s`);
-        piece.style.animationDelay = `${Math.random() * 0.4}s`;
-        return piece;
-      })
-    );
-    setTimeout(() => box.replaceChildren(), 4500);
-  }
 
   // ---- eventos ----------------------------------------------------------------
 

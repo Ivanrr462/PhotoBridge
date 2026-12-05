@@ -1,38 +1,185 @@
 ---
-// Miniatura que imita una foto (paisaje) dibujada en SVG: pesa casi nada y siempre se ve nítida.
+// Miniatura que imita una foto del carrete, dibujada en SVG: pesa casi nada y siempre se ve nítida.
+// Escenas de la vida de cualquiera (playa, ciudad, desayuno, lago, cumpleaños, perro, bosque, flores).
 interface Props {
   variant?: number;
   class?: string;
 }
 
-const palettes = [
-  { sky: ["#ffb38a", "#ff7eb3"], sun: "#fff3c4", back: "#9a4d9e", front: "#5a2a73" }, // atardecer
-  { sky: ["#8fd3ff", "#e1f5ff"], sun: "#ffffff", back: "#6fd39a", front: "#2f9e6b" }, // prado
-  { sky: ["#1e2a5a", "#4b4588"], sun: "#f5f3c1", back: "#34397a", front: "#171a3d" }, // noche
-  { sky: ["#ffd27a", "#fff0c7"], sun: "#ff8a3d", back: "#e6a862", front: "#b7713b" }, // desierto
-  { sky: ["#a9c8ff", "#eef3ff"], sun: "#ffffff", back: "#aab6d6", front: "#5f6f96" }, // montaña
-  { sky: ["#6ee7f9", "#d3f8ff"], sun: "#fff7d6", back: "#26b0c4", front: "#f2d8a7" }, // playa
-  { sky: ["#ff9a8b", "#ffd3a5"], sun: "#fff1e0", back: "#e2725b", front: "#8c3b4a" }, // otoño
-  { sky: ["#c2b5ff", "#f1edff"], sun: "#ffffff", back: "#8f7cf0", front: "#5b46c9" }, // lavanda
-] as const;
-
 const { variant = 0, class: className } = Astro.props;
-const p = palettes[variant % palettes.length];
-const id = `sky-${variant}-${Math.random().toString(36).slice(2, 8)}`;
-const sunX = [70, 30, 74, 64, 28, 76, 34, 68][variant % 8];
+const v = variant % 8;
+const uid = `sc${v}-${Math.random().toString(36).slice(2, 8)}`;
+const g = (name: string) => `${uid}-${name}`;
+const url = (name: string) => `url(#${g(name)})`;
 ---
 
 <svg class:list={["scene", className]} viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <defs>
-    <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color={p.sky[0]}></stop>
-      <stop offset="1" stop-color={p.sky[1]}></stop>
+    <radialGradient id={g("vig")} cx="50%" cy="45%" r="75%">
+      <stop offset="0.6" stop-color="#000" stop-opacity="0"></stop>
+      <stop offset="1" stop-color="#000" stop-opacity="0.28"></stop>
+    </radialGradient>
+    <linearGradient id={g("a")} x1="0" y1="0" x2="0" y2="1">
+      {v === 0 && [<stop offset="0" stop-color="#f4a261" />, <stop offset="0.55" stop-color="#f7c59f" />, <stop offset="1" stop-color="#fde8cf" />]}
+      {v === 1 && [<stop offset="0" stop-color="#a7c7dd" />, <stop offset="1" stop-color="#e3eef2" />]}
+      {v === 2 && [<stop offset="0" stop-color="#141a2e" />, <stop offset="1" stop-color="#3a3350" />]}
+      {v === 3 && [<stop offset="0" stop-color="#8a5a3b" />, <stop offset="1" stop-color="#6b432b" />]}
+      {v === 4 && [<stop offset="0" stop-color="#9cc2d9" />, <stop offset="1" stop-color="#dfe9ea" />]}
+      {v === 5 && [<stop offset="0" stop-color="#3a2a26" />, <stop offset="1" stop-color="#5a3f33" />]}
+      {v === 6 && [<stop offset="0" stop-color="#e9b872" />, <stop offset="1" stop-color="#c98b4a" />]}
+      {v === 7 && [<stop offset="0" stop-color="#6f8f5a" />, <stop offset="1" stop-color="#3f5a35" />]}
     </linearGradient>
+    <radialGradient id={g("glow")} cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff6d8" stop-opacity="0.95"></stop>
+      <stop offset="1" stop-color="#fff6d8" stop-opacity="0"></stop>
+    </radialGradient>
   </defs>
-  <rect width="100" height="100" fill={`url(#${id})`}></rect>
-  <circle cx={sunX} cy="30" r="10" fill={p.sun}></circle>
-  <path d="M0 72 L24 48 L42 64 L64 40 L100 70 L100 100 L0 100Z" fill={p.back}></path>
-  <path d="M0 86 Q28 68 52 82 T100 78 L100 100 L0 100Z" fill={p.front}></path>
+
+  <rect width="100" height="100" fill={url("a")}></rect>
+
+  {
+    v === 0 && (
+      // Playa al atardecer
+      <g>
+        <circle cx="62" cy="50" r="16" fill={url("glow")} />
+        <circle cx="62" cy="52" r="7" fill="#fff4dc" />
+        <rect y="54" width="100" height="18" fill="#5f8fa3" />
+        <rect y="54" width="100" height="3" fill="#f6d2a8" opacity="0.6" />
+        <path d="M56 58h14M52 63h22M58 68h10" stroke="#f9dcb6" stroke-width="1.2" opacity="0.7" />
+        <path d="M0 72 Q50 66 100 72 V100 H0Z" fill="#e8c99b" />
+        <path d="M18 74 l3 -12 M21 62 l-8 4 M21 62 l9 2 M21 62 l-3 -7" stroke="#3b2f25" stroke-width="1.1" fill="none" />
+      </g>
+    )
+  }
+  {
+    v === 1 && (
+      // Perro en el parque
+      <g>
+        <ellipse cx="20" cy="58" rx="22" ry="14" fill="#7a9a6a" />
+        <ellipse cx="82" cy="56" rx="26" ry="16" fill="#86a674" />
+        <rect y="60" width="100" height="40" fill="#8fb06f" />
+        <path d="M0 76 Q50 70 100 78 V100 H0Z" fill="#7da35f" />
+        <g fill="#c9853f">
+          <ellipse cx="50" cy="72" rx="13" ry="7" />
+          <circle cx="63" cy="64" r="5.5" />
+          <ellipse cx="67" cy="66" rx="3.5" ry="2.2" />
+          <rect x="40" y="75" width="3" height="9" rx="1.2" />
+          <rect x="56" y="75" width="3" height="9" rx="1.2" />
+          <path d="M37 70 q-6 -6 -5 -12" stroke="#c9853f" stroke-width="2.4" fill="none" stroke-linecap="round" />
+        </g>
+        <path d="M60 60 q-2 -5 2 -6 q1 4 -2 6z" fill="#8f5a2a" />
+        <circle cx="64" cy="63" r="0.9" fill="#2b1d12" />
+      </g>
+    )
+  }
+  {
+    v === 2 && (
+      // Ciudad de noche
+      <g>
+        <circle cx="78" cy="20" r="4" fill="#f1ead2" />
+        <g fill="#0f1220">
+          <rect x="0" y="48" width="18" height="52" />
+          <rect x="16" y="34" width="16" height="66" />
+          <rect x="31" y="56" width="14" height="44" />
+          <rect x="44" y="26" width="18" height="74" />
+          <rect x="61" y="44" width="15" height="56" />
+          <rect x="75" y="38" width="25" height="62" />
+        </g>
+        <g fill="#f3c56b">
+          <rect x="19" y="40" width="2.4" height="3" /><rect x="25" y="46" width="2.4" height="3" /><rect x="19" y="58" width="2.4" height="3" />
+          <rect x="47" y="32" width="2.4" height="3" /><rect x="53" y="40" width="2.4" height="3" /><rect x="47" y="52" width="2.4" height="3" />
+          <rect x="57" y="62" width="2.4" height="3" /><rect x="65" y="50" width="2.4" height="3" /><rect x="79" y="44" width="2.4" height="3" />
+          <rect x="87" y="52" width="2.4" height="3" /><rect x="93" y="44" width="2.4" height="3" /><rect x="3" y="54" width="2.4" height="3" />
+          <rect x="34" y="62" width="2.4" height="3" /><rect x="83" y="66" width="2.4" height="3" />
+        </g>
+        <rect y="88" width="100" height="12" fill="#191b2a" />
+        <path d="M0 92h100" stroke="#f3c56b" stroke-width="0.6" stroke-dasharray="4 5" opacity="0.6" />
+      </g>
+    )
+  }
+  {
+    v === 3 && (
+      // Desayuno visto desde arriba
+      <g>
+        <path d="M0 20h100M0 45h100M0 70h100" stroke="#5a3824" stroke-width="0.6" opacity="0.5" />
+        <circle cx="38" cy="50" r="22" fill="#f3ede3" />
+        <circle cx="38" cy="50" r="14" fill="#efe7da" />
+        <circle cx="38" cy="50" r="11" fill="#4a2c1a" />
+        <ellipse cx="35" cy="47" rx="4" ry="2.5" fill="#c99a6b" opacity="0.8" />
+        <path d="M59 50h8" stroke="#f3ede3" stroke-width="5" stroke-linecap="round" />
+        <path d="M68 78 q8 -16 22 -10 q-4 14 -22 10z" fill="#e3a55a" />
+        <path d="M72 75 q6 -8 14 -6" stroke="#c07e36" stroke-width="1" fill="none" />
+        <circle cx="80" cy="26" r="7" fill="#e2483d" />
+        <path d="M80 19v-3" stroke="#3e6b32" stroke-width="1.4" />
+      </g>
+    )
+  }
+  {
+    v === 4 && (
+      // Lago entre montañas
+      <g>
+        <path d="M0 56 L20 34 L34 46 L52 22 L72 44 L84 34 L100 50 V58 H0Z" fill="#6f8798" />
+        <path d="M46 30 L52 22 L58 30 L55 29 L52 31 L49 29Z" fill="#f3f5f6" />
+        <path d="M0 58 L22 44 L40 56 L60 40 L82 56 L100 48 V60 H0Z" fill="#41604f" />
+        <rect y="60" width="100" height="40" fill="#5d8296" />
+        <path d="M0 60 L22 72 L40 62 L60 76 L82 62 L100 70 V60Z" fill="#4c6b62" opacity="0.6" />
+        <path d="M14 82h20M50 88h26M62 70h14" stroke="#cfe0e6" stroke-width="0.8" opacity="0.6" />
+      </g>
+    )
+  }
+  {
+    v === 5 && (
+      // Tarta de cumpleaños
+      <g>
+        <circle cx="50" cy="40" r="26" fill={url("glow")} opacity="0.5" />
+        <rect y="72" width="100" height="28" fill="#2a1d18" />
+        <ellipse cx="50" cy="74" rx="34" ry="6" fill="#efe7da" />
+        <rect x="24" y="52" width="52" height="22" rx="3" fill="#f6d6d9" />
+        <rect x="24" y="52" width="52" height="5" rx="2" fill="#fbecee" />
+        <path d="M24 62 q6 4 13 0 t13 0 t13 0 t13 0" stroke="#e7a7b0" stroke-width="1.6" fill="none" />
+        <g fill="#8cc7d9"><rect x="34" y="42" width="2" height="10" /><rect x="49" y="40" width="2" height="12" /><rect x="64" y="42" width="2" height="10" /></g>
+        <g fill="#ffd36e"><ellipse cx="35" cy="39" rx="1.6" ry="2.8" /><ellipse cx="50" cy="37" rx="1.6" ry="2.8" /><ellipse cx="65" cy="39" rx="1.6" ry="2.8" /></g>
+      </g>
+    )
+  }
+  {
+    v === 6 && (
+      // Bosque en otoño
+      <g>
+        <g fill="#5b3a22">
+          <rect x="14" y="20" width="4" height="80" /><rect x="40" y="10" width="5" height="90" /><rect x="74" y="16" width="4" height="84" /><rect x="90" y="30" width="3" height="70" />
+        </g>
+        <g fill="#d9732f" opacity="0.9">
+          <circle cx="16" cy="24" r="12" /><circle cx="42" cy="14" r="15" /><circle cx="76" cy="20" r="13" /><circle cx="92" cy="32" r="9" />
+        </g>
+        <g fill="#b9502a" opacity="0.8"><circle cx="28" cy="30" r="9" /><circle cx="60" cy="24" r="11" /></g>
+        <path d="M40 100 Q48 78 52 66 Q56 78 66 100Z" fill="#e7c38f" />
+        <rect y="86" width="100" height="14" fill="#a5562a" opacity="0.5" />
+      </g>
+    )
+  }
+  {
+    v === 7 && (
+      // Flores de cerca
+      <g>
+        <circle cx="70" cy="22" r="18" fill="#9cb98a" opacity="0.5" />
+        <path d="M34 100 Q36 72 40 58" stroke="#2f4a28" stroke-width="2" fill="none" />
+        <path d="M66 100 Q64 80 62 70" stroke="#2f4a28" stroke-width="2" fill="none" />
+        <g fill="#f2f0ea">
+          <ellipse cx="40" cy="46" rx="5" ry="12" /><ellipse cx="40" cy="46" rx="12" ry="5" />
+          <ellipse cx="40" cy="46" rx="5" ry="12" transform="rotate(45 40 46)" /><ellipse cx="40" cy="46" rx="5" ry="12" transform="rotate(-45 40 46)" />
+        </g>
+        <circle cx="40" cy="46" r="5" fill="#e8b23a" />
+        <g fill="#f0b6c4">
+          <ellipse cx="62" cy="62" rx="4" ry="9" /><ellipse cx="62" cy="62" rx="9" ry="4" />
+          <ellipse cx="62" cy="62" rx="4" ry="9" transform="rotate(45 62 62)" /><ellipse cx="62" cy="62" rx="4" ry="9" transform="rotate(-45 62 62)" />
+        </g>
+        <circle cx="62" cy="62" r="3.5" fill="#e8b23a" />
+      </g>
+    )
+  }
+
+  <rect width="100" height="100" fill={url("vig")}></rect>
 </svg>
 
 <style>

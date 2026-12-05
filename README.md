@@ -62,7 +62,7 @@ Pasar fotos del móvil al ordenador sigue siendo un lío para mucha gente: cable
     <td align="center" valign="top" width="25%"><img src="docs/screenshots/mobile-pick.png" alt="Elegir fotos"><br><sub><b>1.</b> Elegir fotos</sub></td>
     <td align="center" valign="top" width="25%"><img src="docs/screenshots/mobile-review.png" alt="Revisar la selección"><br><sub><b>2.</b> Revisar</sub></td>
     <td align="center" valign="top" width="25%"><img src="docs/screenshots/mobile-sending.png" alt="Enviando"><br><sub><b>3.</b> Enviando</sub></td>
-    <td align="center" valign="top" width="25%"><img src="docs/screenshots/mobile-done.png" alt="Terminado"><br><sub><b>4.</b> ¡Listo!</sub></td>
+    <td align="center" valign="top" width="25%"><img src="docs/screenshots/mobile-done.png" alt="Terminado"><br><sub><b>4.</b> Listo</sub></td>
   </tr>
 </table>
 
