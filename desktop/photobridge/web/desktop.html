@@ -39,7 +39,6 @@
     <!-- Esperando a que se conecte un móvil -->
     <section class="view view-waiting" id="view-waiting">
       <div class="waiting-copy">
-        <span class="eyebrow"><i class="pulse-dot"></i><span data-en="Ready to receive">Listo para recibir</span></span>
         <h1 data-en="Connect your phone">Conecta tu móvil</h1>
         <p class="lead" data-en="Scan the code with your phone's camera and pick the photos you want to move to your computer.">Escanea el código con la cámara del móvil y elige las fotos que quieres pasar al ordenador.</p>
         <ol class="steps">
@@ -117,10 +116,10 @@
   <!-- QR para conectar otro móvil -->
   <div class="modal" id="qr-modal" hidden>
     <div class="modal-card">
-      <button class="modal-close" id="qr-close" type="button" aria-label="Cerrar" data-en-label="Close">×</button>
+      <button class="modal-close" id="qr-close" type="button" aria-label="Cerrar" data-en-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       <h2 data-en="Connect another phone">Conectar otro móvil</h2>
       <p class="muted" data-en="Scan this code with the other phone's camera.">Escanea este código con la cámara del otro móvil.</p>
-      <div class="qr-frame small"><img class="qr" id="qr-modal-img" alt="Código QR" data-en-label="QR code"></div>
+      <div class="qr-frame small"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span><img class="qr" id="qr-modal-img" alt="Código QR" data-en-label="QR code"></div>
     </div>
   </div>
 

@@ -5,7 +5,7 @@
   --soft: #efe9df;
   --text: #1f1b16;
   --muted: #5e554a;
-  --faint: #7b7266;
+  --faint: #6b6257;
   --border: rgb(31 27 22 / 0.09);
   --border-strong: rgb(31 27 22 / 0.16);
   --accent: #3d4ee8;
@@ -13,7 +13,7 @@
   --primary-bg: var(--accent);
   --primary-fg: #ffffff;
   --ok: #16a34a;
-  --warn: #b7791f;
+  --warn: #8f5d12;
   --error: #dc2626;
   --corner: #c9bfae;
   --shadow: 0 8px 24px rgb(31 27 22 / 0.07), 0 1px 2px rgb(31 27 22 / 0.05);
@@ -61,6 +61,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: roun
 h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.2; }
 p { margin: 0; }
 .muted { color: var(--muted); }
+::selection { background: rgb(61 78 232 / 0.18); }
 
 /* ---------- Cabecera ---------- */
 .topbar {
@@ -128,7 +129,7 @@ main { padding: 4px 16px calc(var(--bar-h) + env(safe-area-inset-bottom)); }
 .tips summary::-webkit-details-marker { display: none; }
 .tips summary svg { flex: none; width: 18px; height: 18px; color: var(--faint); }
 .tips-body { padding: 0 16px 16px; color: var(--muted); }
-.tips-body h3 { margin: 12px 0 4px; font-size: 0.95rem; color: var(--text); }
+.tips-body h2 { margin: 12px 0 4px; font-size: 0.95rem; color: var(--text); }
 .tips-body p { margin: 0 0 8px; }
 .tips-body ol { margin: 0; padding-left: 20px; }
 .tips-body li { margin-bottom: 4px; }
@@ -159,7 +160,7 @@ body[data-step="done"] .summary-done { display: flex; flex-direction: column; al
 .big-percent { grid-row: span 2; font-size: 2.5rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
 .big-percent small { font-size: 1.125rem; color: var(--faint); margin-left: 2px; }
 .sending-info h2 { font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
-.speed { color: var(--muted); font: 0.8125rem/1.4 var(--mono); font-variant-numeric: tabular-nums; }
+.speed { color: var(--muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .progress { grid-column: 1 / -1; height: 6px; margin-top: 12px; border-radius: 999px; background: var(--soft); overflow: hidden; }
 .progress-bar { height: 100%; width: 0; border-radius: inherit; background: var(--accent); transition: width 300ms var(--ease); }
 .reconnecting { grid-column: 1 / -1; margin-top: 8px; font-size: 0.875rem; color: var(--warn); font-weight: 500; }
@@ -202,10 +203,12 @@ body[data-step="done"] .summary-done { display: flex; flex-direction: column; al
 .tile .duration svg { width: 8px; height: 8px; fill: currentColor; stroke: none; }
 .tile .remove {
   position: absolute; top: 6px; right: 6px;
-  display: grid; place-items: center; width: 28px; height: 28px; padding: 0;
+  display: grid; place-items: center; width: 32px; height: 32px; padding: 0;
   border: 0; border-radius: 50%; background: rgb(20 18 15 / 0.6); color: #fff; cursor: pointer;
 }
-.tile .remove svg { width: 14px; height: 14px; stroke-width: 2.5; }
+.tile .remove::before { content: ""; position: absolute; inset: -6px; }
+.tile .remove:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.tile .remove svg { width: 16px; height: 16px; stroke-width: 2.5; }
 body:not([data-step="review"]) .tile .remove { display: none; }
 .tile.leaving { animation: leave 200ms var(--ease) forwards; }
 
@@ -275,9 +278,10 @@ body[data-step="review"] .actions-review { display: flex; flex-direction: row; }
 
 /* ---------- Página de enlace no válido ---------- */
 .card-page { display: grid; place-items: center; min-height: 100dvh; padding: 24px; }
-main.card { max-width: 420px; margin: 20vh auto 0; padding: 32px 24px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); text-align: center; }
-main.card h1 { font-size: 1.5rem; margin-bottom: 12px; }
-main.card p { color: var(--muted); }
+.link-error-page { display: grid; place-items: center; padding: 24px 16px; }
+.link-error { width: 100%; max-width: 420px; padding: 32px 24px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); text-align: center; }
+.link-error h1 { font-size: 1.5rem; margin-bottom: 12px; }
+.link-error p { color: var(--muted); }
 
 /* ---------- Animaciones ---------- */
 @keyframes enter { from { opacity: 0; transform: translateY(8px); } }

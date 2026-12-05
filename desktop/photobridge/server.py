@@ -56,7 +56,7 @@ _INVALID_LINK_TEMPLATE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PhotoBridge</title><link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/static/styles.css"></head>
-<body><main class="card"><h1>{title}</h1>
+<body class="link-error-page"><main class="link-error"><h1>{title}</h1>
 <p>{text}</p>
 </main></body></html>"""
 INVALID_LINK_PAGE = _INVALID_LINK_TEMPLATE.format(

@@ -469,6 +469,7 @@
       const pct = Math.min(100, (bytes / total) * 100);
       $("progress-percent").textContent = Math.floor(pct);
       $("progress-bar").style.width = `${pct.toFixed(1)}%`;
+      $("progress-bar").parentElement.setAttribute("aria-valuenow", String(Math.floor(pct)));
       $("progress-count").textContent = t(`${completed} de ${files.length}`, `${completed} of ${files.length}`);
       const speed = meter(bytes);
       const left = formatDuration((total - bytes) / speed);
