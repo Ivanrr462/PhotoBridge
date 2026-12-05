@@ -29,14 +29,17 @@ BROWSERS = [
 ]
 
 WORDMARK = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
-  <defs>
-    <linearGradient id="word" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#4353ff"/>
-      <stop offset="1" stop-color="#19c3fb"/>
-    </linearGradient>
-  </defs>
   <svg x="20" y="20" width="280" height="280" viewBox="0 0 512 512">{icon}</svg>
-  <text x="340" y="205" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="138" font-weight="700" letter-spacing="-3"><tspan fill="{text_color}">Photo</tspan><tspan fill="url(#word)">Bridge</tspan></text>
+  <text x="340" y="205" font-family="Segoe UI, system-ui, sans-serif" font-size="138" font-weight="600" letter-spacing="-2" fill="{text_color}">PhotoBridge</text>
+</svg>
+"""
+
+# Imagen para compartir (1200x630) sobre el fondo de papel de la web
+OG_IMAGE = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#f7f4ee"/>
+  <svg x="150" y="195" width="240" height="240" viewBox="0 0 512 512">{icon}</svg>
+  <text x="440" y="318" font-family="Segoe UI, system-ui, sans-serif" font-size="112" font-weight="600" letter-spacing="-2" fill="#1f1b16">PhotoBridge</text>
+  <text x="444" y="386" font-family="Segoe UI, system-ui, sans-serif" font-size="36" fill="#5e554a">{tagline}</text>
 </svg>
 """
 
@@ -87,8 +90,10 @@ def main() -> None:
     EXPORT.mkdir(exist_ok=True)
 
     icon = svg_inner(ROOT / "logo.svg")
-    (ROOT / "logo-horizontal.svg").write_text(WORDMARK.format(icon=icon, text_color="#1c1f2a"), encoding="utf-8")
-    (ROOT / "logo-horizontal-white.svg").write_text(WORDMARK.format(icon=icon, text_color="#ffffff"), encoding="utf-8")
+    (ROOT / "logo-horizontal.svg").write_text(WORDMARK.format(icon=icon, text_color="#1f1b16"), encoding="utf-8")
+    (ROOT / "logo-horizontal-white.svg").write_text(WORDMARK.format(icon=icon, text_color="#efe9de"), encoding="utf-8")
+    og = Path(tempfile.mkdtemp()) / "og-image.svg"
+    og.write_text(OG_IMAGE.format(icon=icon, tagline="Del móvil al ordenador por tu wifi"), encoding="utf-8")
 
     print("Exportando PNG:")
     for size in (1024, 512, 256, 180, 128, 64):
@@ -97,6 +102,7 @@ def main() -> None:
         render(browser, ROOT / "logo-small.svg", EXPORT / f"logo-{size}.png", size, size)
     render(browser, ROOT / "logo-horizontal.svg", EXPORT / "logo-horizontal.png", 2400, 640)
     render(browser, ROOT / "logo-horizontal-white.svg", EXPORT / "logo-horizontal-white.png", 2400, 640)
+    render(browser, og, EXPORT / "og-image.png", 1200, 630)
 
     print("Generando .ico:")
     sizes = [256, 128, 64, 48, 32, 16]
@@ -114,7 +120,7 @@ def main() -> None:
         EXPORT / "logo-64.png": [REPO / "desktop/photobridge/web/app-icon-64.png"],
         EXPORT / "logo-180.png": [REPO / "desktop/photobridge/web/apple-touch-icon.png", REPO / "landing/public/apple-touch-icon.png"],
         EXPORT / "photobridge.ico": [REPO / "desktop/photobridge.ico"],
-        EXPORT / "logo-horizontal.png": [REPO / "landing/public/og-image.png"],
+        EXPORT / "og-image.png": [REPO / "landing/public/og-image.png"],
     }
     for source, targets in copies.items():
         for target in targets:
